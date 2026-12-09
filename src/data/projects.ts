@@ -72,6 +72,16 @@ export interface Project {
   placements?: { label: string; src: string; frame: 'browser' | 'square' | 'phone'; note?: string }[]
   /** Renders the concept e-commerce page mock (e-commerce case study). */
   ecom?: boolean
+  /** Agency-grade structured case study summary for Homepage & ProjectPage. */
+  caseStudy?: {
+    category: string
+    classification: string
+    creativeObjective: string
+    creativeSolution: string
+    deliverables: string
+    productionApproach: string
+    keyCapabilities: string[]
+  }
 }
 
 // Studio case studies
@@ -82,12 +92,33 @@ export const COMPANIES: Company[] = ['Concept']
 // the motion guide, then a Seedance 2.5 motion-to-video render on top.
 const conceptNeonChase: Project = {
   slug: 'futuristic-neon-chase',
-  title: 'Futuristic Neon Chase · MCP Blender env → Seedance 2.5',
+  title: 'Futuristic Neon Chase',
+  subtitle: '3D camera blocking in Blender paired with Seedance 2.5 AI motion rendering',
   company: 'Concept',
-  role: 'S-WAYS Ai solutions',
+  role: 'S-WAYS AI Solutions',
   year: '2026',
   date: '2026-09-09',
-  status: 'concept',
+  status: 'Independent Concept Project',
+  featured: true,
+  caseStudy: {
+    category: 'AI Commercial Motion & 3D-to-AI',
+    classification: 'Independent Concept Project',
+    creativeObjective:
+      'Demonstrate camera-accurate cinematic AI video production where framing, pacing and rider choreography remain locked from 3D blocking through final AI render.',
+    creativeSolution:
+      'Built the city street, rider, bike and 30-second camera track inside Blender via MCP, baked a clean untextured clay motion pass, and transformed that geometry guide into a neon-lit night chase using Seedance 2.5.',
+    deliverables:
+      '3 production videos (30-second clay pass, 30-second Seedance 2.5 final film, 30-second side-by-side comparison master) plus 2 key frames.',
+    productionApproach:
+      '3D scene and camera blocking in Blender over MCP to lock motion, speed and lens framing before AI generation, followed by Seedance 2.5 motion-to-video relighting for wet asphalt reflections, neon bloom and shallow depth of field.',
+    keyCapabilities: [
+      '3D-guided camera and framing control',
+      'Motion-to-video AI rendering',
+      '30-second shot-level timing continuity',
+      'Atmospheric relighting and surface invention',
+      'Side-by-side quality verification',
+    ],
+  },
   contribution: [
     'environment + camera built in Blender via MCP',
     'clay render pass as the motion guide',
@@ -96,7 +127,7 @@ const conceptNeonChase: Project = {
     'timing + framing checks across both passes',
   ],
   excerpt:
-    'A neon chase built in two passes: the environment, rider and camera path were made in Blender with the agent driving it over MCP and baked to a clean clay render, then Seedance 2.5 turned that pass into the final cinematic motion picture. The two videos sit side by side so the geometry work and the generated film can be judged against each other.',
+    'A 30-second cinematic neon chase engineered in two passes: full 3D environment and camera blocking in Blender via MCP baked to clay, transformed into a neon night film with Seedance 2.5.',
   cover: 'media/futuristic-neon-chase/cover.jpg',
   spec: [
     { label: 'environment', value: 'blender · built via MCP' },
@@ -142,28 +173,49 @@ const conceptNeonChase: Project = {
 // the packshot.
 const conceptHappydentWhiteGum: Project = {
   slug: 'concept-happydent-white-gum',
-  title: 'Happydent White gum · concept ad (Seedance 2.5)',
+  title: 'Happydent White Advertising Concept',
+  subtitle: 'Directed 32-second AI commercial concept film and packshot campaign',
   company: 'Concept',
-  role: 'S-WAYS Ai solutions',
+  role: 'S-WAYS AI Solutions',
   year: '2026',
   date: '2026-08-16',
-  status: 'concept',
+  status: 'Independent Concept Project',
+  featured: true,
+  caseStudy: {
+    category: 'AI Commercial Film',
+    classification: 'Independent Concept Project',
+    creativeObjective:
+      'Translate a classic consumer brand promise ("Bright White. Bright Moments.") into a memorable 32-second commercial film concept with cohesive storytelling, lighting continuity and a broadcast-style packshot close.',
+    creativeSolution:
+      'Conceived, directed and edited a narrative film set during a school annual-day stage performance: when the venue lights cut out, a radiant smile becomes the light source that saves the show before landing cleanly on two product packshots.',
+    deliverables:
+      '1 commercial concept film (32 seconds, 1920x1080 Full HD) plus 7 campaign key frames.',
+    productionApproach:
+      'Original concept scripting and shot-by-shot art direction paired with Seedance 2.5 video generation, visual continuity steering across one venue and evening, and rhythmic editorial cutting to final packshot cards.',
+    keyCapabilities: [
+      'Commercial concept development and narrative scripting',
+      'Multi-shot venue and lighting continuity',
+      'Signature hero-moment visual direction',
+      '1080p AI commercial video editing and pacing',
+      'Broadcast-ready packshot and tagline framing',
+    ],
+  },
   contribution: [
-    'original concept + ad idea',
-    'direction',
-    'seedance 2.5 generation',
-    'edit + 32s cut',
-    'packshots + taglines',
+    'original concept + commercial script',
+    'creative direction & shot continuity',
+    'seedance 2.5 video generation',
+    '32-second commercial edit & pacing',
+    'packshots + tagline end cards',
   ],
   excerpt:
-    'My own concept and ad idea for Happydent White: a school annual-day performance where the lights go out and the smiles stay on. The imagery is generated with Seedance 2.5, and the film is directed and edited by me, down to the final packshot and its line: bright white. bright moments.',
+    'An independent commercial film concept for Happydent White: when the lights cut out during a school annual-day show, a radiant smile illuminates the venue before landing on the final packshot.',
   cover: 'media/concept-happydent-white-gum/cover.jpg',
   spec: [
-    { label: 'brand', value: 'happydent white · mint flavour' },
-    { label: 'idea', value: 'own concept + ad idea' },
-    { label: 'engine', value: 'seedance 2.5' },
-    { label: 'craft', value: 'directed + edited by me' },
-    { label: 'output', value: '1920×1080 · 32s' },
+    { label: 'classification', value: 'Independent Concept Project' },
+    { label: 'category', value: 'AI Commercial Film' },
+    { label: 'engine', value: 'Seedance 2.5' },
+    { label: 'craft', value: 'Concept, Direction & Edit' },
+    { label: 'output', value: '1920×1080 · 32s + 7 Key Frames' },
     { label: 'year', value: '2026' },
   ],
   overview:
@@ -206,25 +258,47 @@ const conceptHappydentWhiteGum: Project = {
 // colour-drained wasteland flips to a bright future city after one sip.
 const concept7up: Project = {
   slug: 'concept-7up',
-  title: '7up · concept ad (Seedance 2.5)',
+  title: '7UP Advertising Concept',
+  subtitle: '30-second AI commercial concept film built around a high-contrast visual turn',
   company: 'Concept',
-  role: 'S-WAYS Ai solutions',
+  role: 'S-WAYS AI Solutions',
   year: '2026',
   date: '2026-09-13',
-  status: 'concept',
+  status: 'Independent Concept Project',
+  featured: true,
+  caseStudy: {
+    category: 'AI Commercial Film',
+    classification: 'Independent Concept Project',
+    creativeObjective:
+      'Create a high-impact refreshment commercial concept capable of holding attention on digital and social platforms through an immediate, unmistakable visual transformation.',
+    creativeSolution:
+      'Developed an original narrative arc moving from a desaturated, dust-covered wasteland beneath a weathered "No More Dull Moments" billboard to a vibrant future skyline triggered by a single refreshing sip.',
+    deliverables:
+      '1 commercial concept film (30 seconds, 1280x720 HD) plus 7 storyboarded campaign key frames.',
+    productionApproach:
+      'Concept writing, visual worldbuilding, monochrome-to-colour art direction and Seedance 2.5 video generation engineered to keep character presence, bottle framing and world continuity aligned across the visual turn.',
+    keyCapabilities: [
+      'High-concept advertising storytelling',
+      'Dramatic colour-shift and mood transition',
+      'Product hero framing inside narrative motion',
+      'Consistent worldbuilding across scene cuts',
+      'Short-form digital commercial pacing',
+    ],
+  },
   contribution: [
-    'original concept + ad idea',
-    'seedance 2.5 generation',
-    'dull-world → bright-city turn',
+    'original concept + commercial script',
+    'visual direction & worldbuilding',
+    'seedance 2.5 video generation',
+    'dull-world to bright-city transition',
   ],
   excerpt:
-    'My own original idea for a 7up concept ad: a colour-drained wasteland under a weathered 7up billboard that promises no more dull moments, one bottle, one first sip, and the whole world snaps into colour. Generated with Seedance 2.5.',
+    'An independent 30-second commercial concept for 7UP: a colour-drained wasteland beneath a weathered billboard snaps into a bright future city after a single sip.',
   cover: 'media/concept-7up/cover.jpg',
   spec: [
-    { label: 'brand', value: '7up' },
-    { label: 'idea', value: 'own original concept' },
-    { label: 'engine', value: 'seedance 2.5' },
-    { label: 'output', value: '1280×720 · 30s' },
+    { label: 'classification', value: 'Independent Concept Project' },
+    { label: 'category', value: 'AI Commercial Film' },
+    { label: 'engine', value: 'Seedance 2.5' },
+    { label: 'output', value: '1280×720 · 30s + 7 Key Frames' },
     { label: 'year', value: '2026' },
   ],
   overview:
@@ -269,13 +343,32 @@ const concept7up: Project = {
 const csMattressHeroStudio: Project = {
   slug: 'mattress-hero-studio',
   title: 'Mattress Hero Studio',
-  subtitle: 'Product accuracy + studio compositing',
+  subtitle: 'Product accuracy and studio compositing without shape drift',
   company: 'Concept',
-  role: 'S-WAYS Ai solutions',
+  role: 'S-WAYS AI Solutions',
   year: '2026',
   date: '2026-09-17',
-  status: 'concept',
+  status: 'Independent Concept Project',
   featured: true,
+  caseStudy: {
+    category: 'AI Product Photography',
+    classification: 'Independent Concept Project',
+    creativeObjective:
+      'Produce an advertising-grade studio hero visual where product shape, quilting, piping and proportions stay physically locked.',
+    creativeSolution:
+      'Isolated and locked the product pass first, generated the seamless backdrop and lighting rig independently, and composited placement, perspective and contact shadows into one photographic hero.',
+    deliverables:
+      '6 verified production stills covering isolated product pass, mask extraction, studio set, lighting pass, final hero and alternate camera angle.',
+    productionApproach:
+      'Product isolation and manual edge mask refinement paired with Midjourney v7 studio environment generation, perspective matching, softbox light tuning and contact shadow grounding.',
+    keyCapabilities: [
+      'Exact product silhouette and detail preservation',
+      'Clean studio environment generation',
+      'Directional lighting and shadow integration',
+      'Multi-angle commercial product framing',
+      'Zero product redesign drift',
+    ],
+  },
   chain: 'product → mask / extraction → environment → lighting → final hero',
   heroSrc: 'media/mattress-hero-studio/stills/05-final-hero.jpg',
   contribution: [
@@ -362,14 +455,33 @@ const csMattressHeroStudio: Project = {
 
 const csBedroomLifestyle: Project = {
   slug: 'bedroom-lifestyle-comp',
-  title: 'Bedroom Lifestyle Comp',
-  subtitle: 'Product/environment integration + perspective & light matching',
+  title: 'Bedroom Lifestyle Integration',
+  subtitle: 'Photorealistic product placement with perspective, scale and daylight matching',
   company: 'Concept',
-  role: 'S-WAYS Ai solutions',
+  role: 'S-WAYS AI Solutions',
   year: '2026',
   date: '2026-09-17',
-  status: 'concept',
+  status: 'Independent Concept Project',
   featured: true,
+  caseStudy: {
+    category: 'AI Product Photography & Lifestyle',
+    classification: 'Independent Concept Project',
+    creativeObjective:
+      'Integrate a locked product into a photorealistic bedroom environment with believable architectural scale, camera height, natural window light and contact shadows.',
+    creativeSolution:
+      'Generated the empty interior to match the target lens and window light plan, then integrated the locked product across morning, wide, three-quarter and dusk lighting variations.',
+    deliverables:
+      '8 verified production stills spanning reference pass, room generation, perspective placement, light matching, morning hero, wide angle, three-quarter angle and dusk lighting state.',
+    productionApproach:
+      'Empty-room environment generation with Midjourney v7, reference-controlled placement, camera horizon and vanishing-point alignment, directional daylight bounce matching and contact shadow grounding.',
+    keyCapabilities: [
+      'True-to-scale architectural integration',
+      'Camera perspective and lens matching',
+      'Natural daylight and dusk lighting adaptation',
+      'Grounded contact shadows and soft reflections',
+      'Multi-angle editorial room continuity',
+    ],
+  },
   chain: 'product → environment → perspective → light → final',
   heroSrc: 'media/bedroom-lifestyle-comp/stills/05-final.jpg',
   contribution: [
@@ -456,14 +568,33 @@ const csBedroomLifestyle: Project = {
 
 const csReferenceControlled: Project = {
   slug: 'reference-controlled-imaging',
-  title: 'Reference-Controlled AI Imaging',
-  subtitle: 'Reference images → controlled generation → production variations',
+  title: 'Reference-Controlled Product Series',
+  subtitle: 'One locked product across six distinct environments with zero visual drift',
   company: 'Concept',
-  role: 'S-WAYS Ai solutions',
+  role: 'S-WAYS AI Solutions',
   year: '2026',
   date: '2026-09-17',
-  status: 'concept',
+  status: 'Independent Concept Project',
   featured: true,
+  caseStudy: {
+    category: 'AI Product Photography',
+    classification: 'Independent Concept Project',
+    creativeObjective:
+      'Generate six distinct commercial campaign environments from a single approved product reference without altering stitching, proportions or material finish.',
+    creativeSolution:
+      'Engineered a structured reference-conditioning and targeted edit pipeline where only environment, camera angle and lighting state vary while the product remains constant.',
+    deliverables:
+      '11 verified stills covering 5 pipeline stages and 6 finished environment variations (premium bedroom, minimal studio, warm luxury, daylight interior, wide interior and macro material detail).',
+    productionApproach:
+      'Reference-anchored generation paired with targeted identity-restoration editing passes and a unified photographic grade across all six campaign variations.',
+    keyCapabilities: [
+      'Single-reference product locking',
+      'Six environment variations from one shoot',
+      'Targeted AI edit restoration instead of random re-rolls',
+      'Consistent material and knit fidelity',
+      'Unified colour grade across campaign deliverables',
+    ],
+  },
   chain: 'reference → prompt / control → generation → editing → variations',
   heroSrc: 'media/reference-controlled-imaging/stills/var-premium.jpg',
   contribution: [
@@ -547,14 +678,33 @@ const csReferenceControlled: Project = {
 
 const csCommercialSystem: Project = {
   slug: 'commercial-creative-system',
-  title: 'Commercial Creative System',
-  subtitle: 'One visual concept → multiple campaign assets',
+  title: 'Multi-Format Campaign System',
+  subtitle: 'One graded master concept recomposed across web, social, paid and mobile placements',
   company: 'Concept',
-  role: 'S-WAYS Ai solutions',
+  role: 'S-WAYS AI Solutions',
   year: '2026',
   date: '2026-09-17',
-  status: 'concept',
+  status: 'Independent Concept Project',
   featured: true,
+  caseStudy: {
+    category: 'Brand Campaign Creatives',
+    classification: 'Independent Concept Project',
+    creativeObjective:
+      'Adapt a single hero campaign visual into every ratio and ad placement a brand launch requires without awkward crops or inconsistent grading.',
+    creativeSolution:
+      'Recomposed one locked master scene into dedicated 16:9, 4:5, 1:1 and 9:16 deliverables engineered with intentional negative space for headlines, CTAs and mobile story UI.',
+    deliverables:
+      '7 verified campaign adaptation assets spanning 16:9 web hero, 4:5 social feed, 4:5 paid unit, 1:1 product tile, 9:16 story and wide master framing.',
+    productionApproach:
+      'Master frame colour locking followed by placement-aware aspect recomposition, headline safe-zone planning and real-size legibility checks across desktop and mobile.',
+    keyCapabilities: [
+      'Multi-ratio campaign recomposition (16:9, 4:5, 1:1, 9:16)',
+      'Dedicated headline and CTA negative space',
+      'Cross-channel colour and product consistency',
+      'Paid social and mobile story readiness',
+      'Scalable template architecture for future collections',
+    ],
+  },
   chain: 'master frame → 16:9 · 4:5 · 1:1 · 9:16 → placements → delivery',
   heroSrc: 'media/commercial-creative-system/stills/master-16x9.jpg',
   contribution: [
@@ -643,14 +793,33 @@ const csCommercialSystem: Project = {
 
 const csEcommerceSystem: Project = {
   slug: 'ecommerce-image-system',
-  title: 'E-commerce Image System',
-  subtitle: 'AI imagery designed for product pages, ads and mobile experiences',
+  title: 'E-Commerce Visual System',
+  subtitle: 'Storefront-ready hero banners, gallery tiles, material proofs and mobile layouts',
   company: 'Concept',
-  role: 'S-WAYS Ai solutions',
+  role: 'S-WAYS AI Solutions',
   year: '2026',
   date: '2026-09-17',
-  status: 'concept',
+  status: 'Independent Concept Project',
   featured: true,
+  caseStudy: {
+    category: 'E-Commerce Visual Systems',
+    classification: 'Independent Concept Project',
+    creativeObjective:
+      'Design a cohesive set of AI product visuals specifically engineered for online storefronts, marketplace listings, gallery thumbnails and mobile shopping screens.',
+    creativeSolution:
+      'Structured the visual set around real storefront slots (desktop hero banner with copy space, lifestyle band, tactile detail proof, square gallery tiles and vertical mobile hero) and validated them inside a responsive product page study.',
+    deliverables:
+      '9 verified e-commerce assets across desktop hero, lifestyle band, detail proof, mobile 4:5 hero, isolated product master and interactive storefront preview.',
+    productionApproach:
+      'Slot-first creative planning from one locked master set, focal-point tuning for 64px thumbnail legibility and vertical recomposition for mobile storefronts.',
+    keyCapabilities: [
+      'Storefront slot planning (hero, gallery, detail, mobile)',
+      'Clean copy-space framing for e-commerce banners',
+      'High legibility at small gallery thumbnail sizes',
+      'Dedicated vertical mobile recomposition',
+      'Consistent visual hierarchy across PDP screens',
+    ],
+  },
   chain: 'brief → image set → crops → page slots → desktop + mobile',
   heroSrc: 'media/ecommerce-image-system/desktop-hero.jpg',
   ecom: true,
@@ -730,28 +899,49 @@ const csEcommerceSystem: Project = {
 // Twelve frames, one mattress, one pipeline, versatility without drift.
 const conceptSleepBrandSystem: Project = {
   slug: 'sleep-brand-image-system',
-  title: 'Sleep brand image system · hero → lifestyle → macro → e-commerce',
+  title: 'Sleep Brand Campaign',
+  subtitle: 'Reference-controlled 12-visual product, lifestyle, macro and e-commerce campaign system',
   company: 'Concept',
-  role: 'S-WAYS Ai solutions',
+  role: 'S-WAYS AI Solutions',
   year: '2026',
-  date: '2026-09-15',
-  status: 'concept',
+  date: '2026-09-20',
+  status: 'Independent Concept Project',
+  featured: true,
+  caseStudy: {
+    category: 'Brand Campaign & E-commerce System',
+    classification: 'Independent Concept Project',
+    creativeObjective:
+      'Create a complete visual campaign for a sleep brand without organising a traditional multi-day photoshoot across studio sets, lifestyle interiors and macro product setups.',
+    creativeSolution:
+      'Built a reference-controlled AI image system featuring consistent product placement across sunlit lifestyle bedrooms, clean studio profiles, tactile comfort macros, unboxing moments and e-commerce callout banners.',
+    deliverables:
+      '12 verified campaign visuals spanning hero, morning and night lifestyle, studio profile, tactile comfort macros, unboxing, flatlay and e-commerce banner formats (16:9, 4:5, 1:1).',
+    productionApproach:
+      'Reference-based product locking inside a repeatable ComfyUI workflow (Krea 2 turbo) with directed room language, targeted hand and packaging refinement passes, and unified photographic colour grading across every frame.',
+    keyCapabilities: [
+      'Product identity consistency across 12 frames',
+      'Photorealistic bedroom and studio environments',
+      'Material, knit weave and texture preservation',
+      'Controlled daylight, night and studio lighting',
+      'Multi-format creative production for web and e-commerce',
+    ],
+  },
   contribution: [
-    'system design, one product, twelve frames',
-    'photoreal lifestyle set, morning, night, couple',
-    'studio + macro detail set',
+    'campaign art direction, 12-visual system',
+    'photoreal lifestyle scenes, morning, night, couple',
+    'studio profile + tactile macro detail set',
     'e-commerce frames, unboxing, flatlay, banner',
-    'edit passes + grade, one shoot, one look',
+    'refinement passes + unified campaign grade',
   ],
   excerpt:
-    'A complete advertising surface for a sleep brand, built as one system: hero, bedroom lifestyle, night scene, macro comfort detail, unboxing, flatlay and a dark-studio banner with copy space. Twelve frames, one mattress, the same product in every image, extended from a repeatable core pipeline.',
+    'A complete 12-visual campaign system for a sleep brand built without a traditional studio shoot: hero, bedroom lifestyle, night scenes, tactile comfort macros, unboxing, flatlay and dark-studio e-commerce banners.',
   cover: 'media/sleep-brand-image-system/cover.jpg',
   spec: [
-    { label: 'brand', value: 'sleep brand (concept)' },
-    { label: 'product', value: 'mattress + bedding' },
-    { label: 'deliverable', value: '12-frame image system' },
+    { label: 'classification', value: 'Independent Concept Project' },
+    { label: 'category', value: 'Brand Campaign & E-commerce' },
+    { label: 'deliverables', value: '12 Campaign Visuals' },
     { label: 'formats', value: '16:9 · 4:5 · 1:1' },
-    { label: 'engine', value: 'krea 2 turbo (fp8) · comfyui' },
+    { label: 'workflow', value: 'ComfyUI · Krea 2 · Reference Lock' },
   ],
   overview:
     'A sleep brand does not need one beautiful mattress picture, it needs the whole surface. The hero, the lifestyle moment, the night shot, the macro that sells comfort, the unboxing, the flatlay, the banner a headline can sit on. This brief was run as a system, not a one-off: one mattress concept, one bedroom language, one warm photographic grade, twelve frames across the full ad surface. Every frame came out of the same ComfyUI pipeline on a local GPU, with edit passes where the model shows its seams (hands, packaging) and a single grade holding the set together as if it was one shoot. Consistency here is a pipeline property: the same product, the same light vocabulary, the same route, rerun for the next collection, variant or season.',
@@ -798,8 +988,18 @@ const conceptSleepBrandSystem: Project = {
   ],
 }
 
-// Grid order = array order.
-export const projects: Project[] = [concept7up, conceptNeonChase, conceptHappydentWhiteGum, csMattressHeroStudio, csBedroomLifestyle, csReferenceControlled, csCommercialSystem, csEcommerceSystem, conceptSleepBrandSystem]
+// Grid order = studio showcase priority order.
+export const projects: Project[] = [
+  conceptSleepBrandSystem,
+  concept7up,
+  conceptHappydentWhiteGum,
+  csBedroomLifestyle,
+  csEcommerceSystem,
+  conceptNeonChase,
+  csReferenceControlled,
+  csMattressHeroStudio,
+  csCommercialSystem,
+]
 
 // Case-study display order: NEWEST FIRST by `date` (exact when known, else
 // the year). Ties keep the original array order, so same-date entries slot

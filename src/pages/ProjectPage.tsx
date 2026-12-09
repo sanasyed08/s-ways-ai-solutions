@@ -281,6 +281,58 @@ export default function ProjectPage({ slug }: { slug: string }) {
         <div className="panel mt-6 p-4">
           <SpecStrip spec={project.spec} className="flex flex-wrap gap-x-6 gap-y-1" />
         </div>
+
+        {project.caseStudy && (
+          <div className="mt-8 grid gap-6 border border-ink-500 bg-mist p-6 sm:grid-cols-2 sm:p-8">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-wideish text-green">
+                Creative Objective
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-paper/90">
+                {project.caseStudy.creativeObjective}
+              </p>
+            </div>
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-wideish text-green">
+                Creative Solution
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-paper/90">
+                {project.caseStudy.creativeSolution}
+              </p>
+            </div>
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-wideish text-green">
+                Verified Deliverables
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                {project.caseStudy.deliverables}
+              </p>
+            </div>
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-wideish text-green">
+                Production Approach
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                {project.caseStudy.productionApproach}
+              </p>
+            </div>
+            <div className="border-t hairline pt-5 sm:col-span-2">
+              <p className="font-mono text-[10px] uppercase tracking-wideish text-green">
+                Key Capabilities
+              </p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {project.caseStudy.keyCapabilities.map((cap) => (
+                  <li
+                    key={cap}
+                    className="border border-ink-500 bg-canvas px-3 py-1 font-mono text-[11px] text-paper/90"
+                  >
+                    {cap}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Hero media */}
@@ -334,6 +386,16 @@ export default function ProjectPage({ slug }: { slug: string }) {
               <p className="mt-2 text-sm font-bold text-paper/90">{project.campaign.label} ↗</p>
             </a>
           )}
+
+          <div className="panel p-5">
+            <p className="eyebrow">Commission Similar Work</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Need product photography, a commercial video concept or a full campaign system for your brand?
+            </p>
+            <a href="#contact" className="btn-green mt-4 w-full justify-center">
+              Start a Project
+            </a>
+          </div>
 
           <a
             href={`#/project/${nextProject.slug}`}

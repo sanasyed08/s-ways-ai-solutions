@@ -1,35 +1,76 @@
+import BrandLogo from './BrandLogo'
 import LinkedInIcon from './LinkedInIcon'
 import GitHubIcon from './GitHubIcon'
-import KineticMarquee from './KineticMarquee'
-import BrandLogo from './BrandLogo'
-import { LINKEDIN_URL, GITHUB_URL, EMAIL, RESUME_URL } from '../data/social'
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, STUDIO_NAME, WHATSAPP_NUMBER } from '../data/social'
 import { useT } from '../data/runtime'
+
+const FOOTER_LINKS = [
+  { href: '#showreel', label: 'Showreel' },
+  { href: '#services', label: 'Services' },
+  { href: '#work', label: 'Selected Work' },
+  { href: '#case-studies', label: 'Case Studies' },
+  { href: '#approach', label: 'Process' },
+  { href: '#pricing', label: 'Pricing' },
+  { href: '#about', label: 'About' },
+  { href: '#contact', label: 'Start a Project' },
+]
 
 export default function Footer() {
   const t = useT()
   const year = new Date().getFullYear()
-  const resumeUrl = t('social.resume', RESUME_URL)
-  const linkedinUrl = t('social.linkedin', LINKEDIN_URL)
-  const githubUrl = t('social.github', GITHUB_URL)
-  const email = t('social.email', EMAIL)
+  const linkedinUrl = t('social.linkedin', LINKEDIN_URL).trim()
+  const githubUrl = t('social.github', GITHUB_URL).trim()
+  const email = t('social.email', EMAIL).trim()
+  const whatsappDigits = t('social.whatsapp', WHATSAPP_NUMBER).replace(/[^\d]/g, '')
 
   return (
-    <footer className="site-footer bg-charcoal">
-      <KineticMarquee
-        variant="ghost"
-        speed={44}
-        items={[t('footer.m1'), t('footer.m2'), t('footer.m3')]}
-      />
-      {/* Studio end card: obsidian block, official S-WAYS Ai solutions lockup, champagne gold hovers */}
-      <div className="border-t border-skyBlue/20 bg-charcoal text-snow">
-        <div className="container-site flex flex-col items-start justify-between gap-6 pt-10 sm:flex-row sm:items-center">
-          <div className="flex flex-col items-start gap-2.5">
+    <footer className="site-footer border-t border-skyBlue/20 bg-[#050507] text-snow">
+      <div className="container-site py-12">
+        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
+          <div className="space-y-3">
             <BrandLogo size="md" tone="dark" />
-            <p className="font-mono text-[11px] uppercase tracking-wideish text-snow/70">
-              {t('footer.tagline')}
+            <p className="max-w-sm font-mono text-[11px] uppercase tracking-wideish text-snow/65">
+              Ideas Into Visuals. Products Into Experiences.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-5">
+
+          <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-2.5">
+            {FOOTER_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="font-mono text-[11px] uppercase tracking-wideish text-snow/70 transition-colors hover:text-skyBlue"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+
+        <div className="mt-10 flex flex-col justify-between gap-4 border-t border-snow/10 pt-6 sm:flex-row sm:items-center">
+          <p className="font-mono text-[11px] text-snow/55">
+            © {year} {STUDIO_NAME}. Independent AI Creative Production Studio.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-4">
+            {email && (
+              <a
+                href={`mailto:${email}`}
+                className="font-mono text-[11px] uppercase tracking-wideish text-snow/70 transition-colors hover:text-skyBlue"
+              >
+                Email
+              </a>
+            )}
+            {whatsappDigits && (
+              <a
+                href={`https://wa.me/${whatsappDigits}`}
+                target="_blank"
+                rel="noreferrer"
+                className="font-mono text-[11px] uppercase tracking-wideish text-snow/70 transition-colors hover:text-skyBlue"
+              >
+                WhatsApp
+              </a>
+            )}
             {linkedinUrl && (
               <a
                 href={linkedinUrl}
@@ -38,7 +79,7 @@ export default function Footer() {
                 className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wideish text-snow/70 transition-colors hover:text-skyBlue"
               >
                 <LinkedInIcon className="h-3.5 w-3.5" />
-                {t('footer.linkedin')}
+                LinkedIn
               </a>
             )}
             {githubUrl && (
@@ -49,38 +90,17 @@ export default function Footer() {
                 className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wideish text-snow/70 transition-colors hover:text-skyBlue"
               >
                 <GitHubIcon className="h-3.5 w-3.5" />
-                {t('footer.github')}
-              </a>
-            )}
-            {resumeUrl && (
-              <a
-                href={resumeUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="font-mono text-[11px] uppercase tracking-wideish text-snow/70 transition-colors hover:text-skyBlue"
-              >
-                {t('footer.resume')}
-              </a>
-            )}
-            {email && (
-              <a
-                href={`mailto:${email}`}
-                className="font-mono text-[11px] uppercase tracking-wideish text-snow/70 transition-colors hover:text-skyBlue"
-              >
-                {t('footer.email')}
+                GitHub
               </a>
             )}
             <a
               href="#/admin"
-              className="rounded-md border border-snow/20 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wideish text-snow/70 transition-colors hover:border-skyBlue hover:text-skyBlue"
+              className="border border-snow/15 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wideish text-snow/50 transition-colors hover:border-skyBlue hover:text-skyBlue"
             >
-              {t('footer.admin')}
+              Studio Admin
             </a>
           </div>
         </div>
-        <p className="container-site pb-8 pt-6 font-mono text-[11px] text-snow/75">
-          {t('footer.credits').replace('{year}', String(year))}
-        </p>
       </div>
     </footer>
   )

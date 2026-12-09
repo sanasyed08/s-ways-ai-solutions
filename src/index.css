@@ -151,6 +151,11 @@ html {
 body {
   @apply bg-canvas text-paper font-body antialiased;
   letter-spacing: 0.005em;
+  overflow-x: clip;
+}
+
+section[id] {
+  scroll-margin-top: 84px;
 }
 
 ::selection {
@@ -163,12 +168,16 @@ body {
     @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
 
+  .section-pad {
+    @apply py-16 sm:py-24;
+  }
+
   .eyebrow {
     @apply font-mono text-[11px] uppercase tracking-wideish text-muted;
   }
 
   .eyebrow-green {
-    @apply inline-block rounded-[2px] bg-green px-2 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wideish text-onAccent;
+    @apply inline-block rounded-[2px] bg-green px-2.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wideish text-onAccent;
   }
 
   /* same chip on dark sections: champagne gold fill, obsidian ink */
@@ -186,26 +195,26 @@ body {
 
   /* dark architectural feature panel with subtle champagne gold hairline */
   .panel-dark {
-    @apply border border-skyBlue/35 bg-charcoal text-snow;
+    @apply border border-skyBlue/30 bg-charcoal text-snow;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center gap-2 border border-ink-500 px-4 py-2 font-mono text-xs uppercase tracking-wideish text-paper transition-all duration-300 hover:border-green hover:bg-green hover:text-onAccent;
+    @apply inline-flex items-center justify-center gap-2 border border-ink-500 px-5 py-2.5 font-mono text-xs uppercase tracking-wideish text-paper transition-all duration-300 hover:border-green hover:bg-green hover:text-onAccent;
   }
 
   /* outline button for dark sections (charcoal panels) */
   .btn-ghost-dark {
-    @apply inline-flex items-center gap-2 border border-snow/30 px-4 py-2 font-mono text-xs uppercase tracking-wideish text-snow transition-all duration-300 hover:border-skyBlue hover:text-skyBlue;
+    @apply inline-flex items-center justify-center gap-2 border border-snow/30 px-5 py-2.5 font-mono text-xs uppercase tracking-wideish text-snow transition-all duration-300 hover:border-skyBlue hover:text-skyBlue;
   }
 
   /* filled studio accent primary CTA, flips to charcoal/gold polarity on hover */
   .btn-green {
-    @apply inline-flex items-center gap-2 bg-green px-4 py-2 font-mono text-xs font-medium uppercase tracking-wideish text-onAccent transition-all duration-300 hover:border hover:border-green/50 hover:bg-charcoal hover:text-skyBlue;
+    @apply inline-flex items-center justify-center gap-2 border border-transparent bg-green px-5 py-2.5 font-mono text-xs font-medium uppercase tracking-wideish text-onAccent transition-all duration-300 hover:border-green/60 hover:bg-charcoal hover:text-skyBlue;
   }
 
   /* filled primary CTA on dark sections: champagne gold fill, obsidian ink */
   .btn-green-dark {
-    @apply inline-flex items-center gap-2 bg-skyBlue px-4 py-2 font-mono text-xs font-medium uppercase tracking-wideish text-[#08080A] transition-all duration-300 hover:bg-snow hover:text-[#08080A];
+    @apply inline-flex items-center justify-center gap-2 border border-transparent bg-skyBlue px-5 py-2.5 font-mono text-xs font-medium uppercase tracking-wideish text-[#08080A] transition-all duration-300 hover:bg-snow hover:text-[#08080A];
   }
 
   .gold-rule {
