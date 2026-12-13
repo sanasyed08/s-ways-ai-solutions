@@ -93,6 +93,7 @@ export function EnquirySection({ presetProjectType, presetBudget }: EnquirySecti
   const [statusMessage, setStatusMessage] = useState('')
   const [validationError, setValidationError] = useState('')
   const [copied, setCopied] = useState(false)
+  const [honeypot, setHoneypot] = useState('')
 
   const updateField = <K extends keyof FormFields>(key: K, value: FormFields[K]) => {
     setFields((prev) => ({ ...prev, [key]: value }))
@@ -144,17 +145,21 @@ export function EnquirySection({ presetProjectType, presetBudget }: EnquirySecti
 
     setValidationError('')
 
-    // Mode 1: Real serverless form endpoint configured (Formspree / Web3Forms / JSON webhook)
+    // Mode 1: Real serverless form endpoint configured (Apps Script / Formspree / JSON webhook)
     if (formEndpoint) {
       setSubmitState('submitting')
       setStatusMessage('')
       try {
+        // Google Apps Script Web Apps do not support CORS OPTIONS preflight;
+        // text/plain keeps it a CORS simple request while Apps Script parses JSON cleanly.
+        const isAppsScript = /script\.google\.com/i.test(formEndpoint)
+        const headers: Record<string, string> = isAppsScript
+          ? { 'Content-Type': 'text/plain;charset=utf-8' }
+          : { 'Content-Type': 'application/json', Accept: 'application/json' }
+
         const res = await fetch(formEndpoint, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
+          headers,
           body: JSON.stringify({
             name: fields.name.trim(),
             company: fields.company.trim(),
@@ -163,16 +168,30 @@ export function EnquirySection({ presetProjectType, presetBudget }: EnquirySecti
             projectType: fields.projectType,
             budget: fields.budget,
             description: fields.description.trim(),
+            source: PORTFOLIO_URL,
+            _gotcha: honeypot,
             _subject: `S-WAYS Project Enquiry: ${fields.projectType} (${fields.name.trim()})`,
           }),
         })
         if (!res.ok) {
           throw new Error(`Submission endpoint returned status ${res.status}.`)
         }
+        const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null
+        if (data && data.ok === false) {
+          throw new Error(data.error || 'Submission rejected by endpoint.')
+        }
         setSubmitState('sent')
         setStatusMessage(
           'Your project enquiry has been delivered to S-WAYS AI Solutions. We will review your brief and respond shortly.',
         )
+        setFields((prev) => ({
+          ...prev,
+          name: '',
+          company: '',
+          email: '',
+          whatsapp: '',
+          description: '',
+        }))
         return
       } catch (error) {
         setSubmitState('error')
@@ -218,7 +237,7 @@ export function EnquirySection({ presetProjectType, presetBudget }: EnquirySecti
   }
 
   const deliveryModeLabel = formEndpoint
-    ? 'Live Serverless Delivery Active'
+    ? 'Direct Studio Enquiry Active'
     : email
       ? `Direct Email Dispatch (${email})`
       : whatsappDigits
@@ -349,6 +368,17 @@ export function EnquirySection({ presetProjectType, presetBudget }: EnquirySecti
           {/* Right column: Functional Project Enquiry Form */}
           <div className="border border-snow/20 bg-[#0E0E13] p-6 sm:p-9 lg:col-span-7">
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
+              <div aria-hidden="true" className="hidden">
+                <label htmlFor="enq-website">Website</label>
+                <input
+                  id="enq-website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </div>
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label

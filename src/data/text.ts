@@ -56,7 +56,7 @@ export const UI_GROUPS: TextGroup[] = [
       { k: 'social.linkedin', label: 'linkedin url (optional)', def: '' },
       { k: 'social.github', label: 'github url (optional)', def: '' },
       { k: 'social.resume', label: 'resume file (optional)', def: '' },
-      { k: 'contact.formEndpoint', label: 'enquiry form endpoint (Formspree / Web3Forms URL, optional)', def: '' },
+      { k: 'contact.formEndpoint', label: 'enquiry form endpoint (Apps Script / webhook URL, optional)', def: 'https://script.google.com/macros/s/AKfycbzUinZtOSZiyotXLmFt_m8BVaUFZEQ3ZBUKGQbxQ5sbJWq4OrFnYcx3BWtqz9LCSzyd/exec' },
     ],
   },
   {
