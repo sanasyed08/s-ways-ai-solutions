@@ -1,9 +1,16 @@
 import { useState } from 'react'
 import { ArrowUpRight, Check } from 'lucide-react'
-import { PRICING_TIERS, VIDEO_EDITING_ADDON_INFO } from '../data/studio'
+import {
+  CURRENCIES,
+  type CurrencyCode,
+  PRICING_TIERS,
+  VIDEO_EDITING_ADDON_INFO,
+  formatCurrency,
+  getSecondaryConversions,
+} from '../data/studio'
 
 const PRICING_DISCLAIMER =
-  'Final pricing depends on creative complexity, production requirements and deliverables.'
+  'Final pricing depends on creative complexity, production requirements and deliverables. GBP, AED, USD and EUR figures are approximate conversions from INR.'
 
 interface PricingSectionProps {
   onSelectPackage?: (projectType: string, budget: string, addonNote?: string) => void
@@ -11,6 +18,7 @@ interface PricingSectionProps {
 
 export function PricingSection({ onSelectPackage }: PricingSectionProps) {
   const [selectedAddons, setSelectedAddons] = useState<Record<string, boolean>>({})
+  const [currency, setCurrency] = useState<CurrencyCode>('INR')
 
   const toggleAddon = (tierId: string) => {
     setSelectedAddons((prev) => ({ ...prev, [tierId]: !prev[tierId] }))
@@ -19,7 +27,7 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
   return (
     <section id="pricing" className="border-b hairline bg-mist">
       <div className="container-site section-pad">
-        <div className="mb-12 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="eyebrow-green mb-3">06 / Transparent Introductory Pricing</p>
             <h2 className="font-display text-3xl font-semibold tracking-tight text-paper sm:text-4xl">
@@ -27,7 +35,39 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-muted">
-            Introductory starting rates for D2C product shoots, 15s and 30s commercial ads, launch bundles and 2-minute AI micro dramas. Full post-production video editing is available as a +₹5,000 add-on.
+            Introductory starting rates for D2C product shoots, 15s and 30s commercial ads, launch bundles and 2-minute AI micro dramas. Optional video editing is +₹2,500 for 15-20s videos and +₹5,000 for 30s and 2-min films.
+          </p>
+        </div>
+
+        <div className="mb-6 flex flex-col gap-3 border border-ink-500 bg-canvas px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="mr-1 font-mono text-[10px] uppercase tracking-wideish text-muted">
+              Currency
+            </span>
+            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Display currency">
+              {CURRENCIES.map((c) => {
+                const active = currency === c.code
+                return (
+                  <button
+                    key={c.code}
+                    type="button"
+                    data-currency={c.code}
+                    aria-pressed={active}
+                    onClick={() => setCurrency(c.code)}
+                    className={`border px-2.5 py-1 font-mono text-[11px] uppercase tracking-wideish transition-colors ${
+                      active
+                        ? 'border-green bg-green font-semibold text-onAccent'
+                        : 'border-ink-500 bg-mist/60 text-muted hover:border-green/70 hover:text-paper'
+                    }`}
+                  >
+                    {c.shortLabel}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+          <p className="font-mono text-[10px] uppercase tracking-wideish text-muted">
+            INR base · UK (GBP), UAE (AED), US (USD) &amp; EU (EUR) conversions
           </p>
         </div>
 
@@ -41,11 +81,26 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
                 : 'lg:col-span-6'
               : 'lg:col-span-4'
             const withAddon = Boolean(pkg.addon && selectedAddons[pkg.id])
-            const activePrice = withAddon && pkg.addon ? pkg.addon.totalPrice : pkg.price
+            const activeInr = withAddon && pkg.addon ? pkg.addon.totalInr : pkg.amountInr
+            const activePrice = formatCurrency(activeInr, currency, {
+              approx: currency !== 'INR',
+            })
+            const secondaryPrices = getSecondaryConversions(activeInr, currency)
             const activeBudget = withAddon && pkg.addon ? pkg.addon.budgetValue : pkg.budgetValue
+            const addonDisplayLabel = pkg.addon
+              ? `${formatCurrency(pkg.addon.amountInr, currency, {
+                  plus: true,
+                  approx: currency !== 'INR',
+                })} extra`
+              : ''
+            const addonSecondary = pkg.addon
+              ? getSecondaryConversions(pkg.addon.amountInr, currency, { plus: true })
+              : []
             const activeAddonNote =
               withAddon && pkg.addon
-                ? `Selected add-on: ${pkg.addon.label} (${pkg.addon.priceLabel}, total ${pkg.addon.totalPrice}).`
+                ? currency === 'INR'
+                  ? `Selected add-on: ${pkg.addon.label} (${pkg.addon.priceLabel}, total ${pkg.addon.totalPrice}).`
+                  : `Selected add-on: ${pkg.addon.label} (${pkg.addon.priceLabel} / ${addonDisplayLabel}, total ${pkg.addon.totalPrice} / ${activePrice}).`
                 : ''
 
             return (
@@ -95,21 +150,32 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
                     {pkg.summary}
                   </p>
 
-                  <div className="mt-5 flex items-baseline gap-2 border-y border-current/15 py-4">
-                    <span
-                      className={`font-mono text-xs uppercase tracking-wideish ${
+                  <div className="mt-5 border-y border-current/15 py-4">
+                    <div className="flex items-baseline gap-2">
+                      <span
+                        className={`font-mono text-xs uppercase tracking-wideish ${
+                          pkg.featured ? 'text-snow/70' : 'text-muted'
+                        }`}
+                      >
+                        {withAddon ? 'With editing' : 'Starting at'}
+                      </span>
+                      <span
+                        className={`font-display text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl ${
+                          pkg.featured ? 'text-skyBlue' : 'text-paper'
+                        }`}
+                      >
+                        {activePrice}
+                      </span>
+                    </div>
+                    <p
+                      data-currency-strip={pkg.id}
+                      className={`mt-2 font-mono text-[11px] leading-relaxed tabular-nums ${
                         pkg.featured ? 'text-snow/70' : 'text-muted'
                       }`}
                     >
-                      {withAddon ? 'With editing' : 'Starting at'}
-                    </span>
-                    <span
-                      className={`font-display text-3xl font-semibold tracking-tight sm:text-4xl ${
-                        pkg.featured ? 'text-skyBlue' : 'text-paper'
-                      }`}
-                    >
-                      {activePrice}
-                    </span>
+                      {currency === 'INR' ? '≈ ' : ''}
+                      {secondaryPrices.map((item) => item.formatted).join(' · ')}
+                    </p>
                   </div>
 
                   {pkg.highlights && pkg.highlights.length > 0 && (
@@ -186,11 +252,11 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
                           </span>
                         </span>
                         <span
-                          className={`shrink-0 whitespace-nowrap font-mono text-[11px] font-semibold ${
+                          className={`shrink-0 whitespace-nowrap font-mono text-[11px] font-semibold tabular-nums ${
                             pkg.featured ? 'text-skyBlue' : 'text-green'
                           }`}
                         >
-                          {pkg.addon.priceLabel}
+                          {addonDisplayLabel}
                         </span>
                       </span>
                       <span
@@ -199,6 +265,14 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
                         }`}
                       >
                         {pkg.addon.description}
+                      </span>
+                      <span
+                        className={`mt-1 block pl-6 font-mono text-[10px] leading-snug tabular-nums ${
+                          pkg.featured ? 'text-snow/55' : 'text-muted/90'
+                        }`}
+                      >
+                        {currency === 'INR' ? '≈ ' : ''}
+                        {addonSecondary.map((item) => item.formatted).join(' · ')}
                       </span>
                     </button>
                   )}
@@ -217,25 +291,46 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
           })}
         </div>
 
-        <div className="mt-6 flex flex-col gap-4 border border-ink-500 border-l-2 border-l-green bg-canvas px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
-          <div className="max-w-2xl">
+        <div className="mt-6 flex flex-col gap-5 border border-ink-500 border-l-2 border-l-green bg-canvas px-6 py-5 lg:flex-row lg:items-center lg:justify-between lg:px-7">
+          <div className="max-w-xl">
             <p className="font-mono text-[10px] uppercase tracking-wideish text-green">
               {VIDEO_EDITING_ADDON_INFO.eyebrow}
             </p>
             <h3 className="mt-1 font-display text-lg font-semibold tracking-tight text-paper">
-              {VIDEO_EDITING_ADDON_INFO.title} ({VIDEO_EDITING_ADDON_INFO.priceLabel} extra)
+              {VIDEO_EDITING_ADDON_INFO.title}
             </h3>
             <p className="mt-1 text-xs leading-relaxed text-muted">
               {VIDEO_EDITING_ADDON_INFO.summary}
             </p>
           </div>
-          <div className="shrink-0 sm:border-l sm:border-ink-500/70 sm:pl-6 sm:text-right">
-            <p className="font-display text-2xl font-semibold tracking-tight text-paper sm:text-3xl">
-              {VIDEO_EDITING_ADDON_INFO.priceLabel}
-            </p>
-            <p className="font-mono text-[10px] uppercase tracking-wideish text-muted">
-              {VIDEO_EDITING_ADDON_INFO.unitLabel}
-            </p>
+          <div className="grid shrink-0 grid-cols-1 gap-4 border-t border-ink-500/70 pt-4 sm:grid-cols-2 sm:gap-6 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+            {VIDEO_EDITING_ADDON_INFO.rates.map((rate, i) => {
+              const rateMain = formatCurrency(rate.amountInr, currency, {
+                plus: true,
+                approx: currency !== 'INR',
+              })
+              const rateSecondary = getSecondaryConversions(rate.amountInr, currency)
+              return (
+                <div
+                  key={rate.id}
+                  className={i > 0 ? 'border-t border-ink-500/60 pt-3 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0' : ''}
+                >
+                  <p className="font-mono text-[10px] uppercase tracking-wideish text-green">
+                    {rate.label}
+                  </p>
+                  <p className="mt-0.5 font-display text-2xl font-semibold tracking-tight tabular-nums text-paper">
+                    {rateMain}
+                  </p>
+                  <p className="font-mono text-[10px] uppercase tracking-wideish text-muted">
+                    {rate.detail}
+                  </p>
+                  <p className="mt-1 font-mono text-[10px] tabular-nums text-muted">
+                    {currency === 'INR' ? '≈ ' : ''}
+                    {rateSecondary.map((item) => item.formatted).join(' · ')}
+                  </p>
+                </div>
+              )
+            })}
           </div>
         </div>
 

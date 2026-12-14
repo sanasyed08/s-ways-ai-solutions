@@ -22,7 +22,7 @@ import {
   STUDIO_NAME,
   WHATSAPP_NUMBER,
 } from '../data/social'
-import { BUDGET_OPTIONS, PROJECT_TYPES } from '../data/studio'
+import { BUDGET_OPTIONS, PROJECT_TYPES, formatBudgetOptionLabel } from '../data/studio'
 
 interface EnquirySectionProps {
   presetProjectType?: string
@@ -504,7 +504,7 @@ export function EnquirySection({
                   >
                     {BUDGET_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
-                        {opt}
+                        {formatBudgetOptionLabel(opt)}
                       </option>
                     ))}
                   </select>

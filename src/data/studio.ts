@@ -19,9 +19,60 @@ export interface ProcessStep {
   description: string
 }
 
+export type CurrencyCode = 'INR' | 'GBP' | 'AED' | 'USD' | 'EUR'
+
+export interface CurrencyConfig {
+  code: CurrencyCode
+  symbol: string
+  shortLabel: string
+  regionLabel: string
+  rateFromInr: number
+}
+
+// Mid-market reference rates (14 Dec 2026, INR base)
+export const CURRENCIES: readonly CurrencyConfig[] = [
+  { code: 'INR', symbol: '₹', shortLabel: 'INR ₹', regionLabel: 'India', rateFromInr: 1 },
+  { code: 'GBP', symbol: '£', shortLabel: 'GBP £', regionLabel: 'UK', rateFromInr: 0.008371 },
+  { code: 'AED', symbol: 'AED ', shortLabel: 'AED', regionLabel: 'UAE', rateFromInr: 0.039678 },
+  { code: 'USD', symbol: '$', shortLabel: 'USD $', regionLabel: 'US', rateFromInr: 0.010805 },
+  { code: 'EUR', symbol: '€', shortLabel: 'EUR €', regionLabel: 'Europe', rateFromInr: 0.010026 },
+] as const
+
+export function convertFromInr(amountInr: number, code: CurrencyCode): number {
+  if (code === 'INR') return amountInr
+  const cfg = CURRENCIES.find((c) => c.code === code)
+  return Math.round(amountInr * (cfg?.rateFromInr ?? 1))
+}
+
+export function formatCurrency(
+  amountInr: number,
+  code: CurrencyCode,
+  opts?: { plus?: boolean; approx?: boolean },
+): string {
+  const cfg = CURRENCIES.find((c) => c.code === code) ?? CURRENCIES[0]
+  const val = convertFromInr(amountInr, code)
+  const formatted = val.toLocaleString(code === 'INR' ? 'en-IN' : 'en-US')
+  const sign = opts?.plus ? '+' : ''
+  const approx = opts?.approx && code !== 'INR' ? '~' : ''
+  return `${sign}${approx}${cfg.symbol}${formatted}`
+}
+
+export function getSecondaryConversions(
+  amountInr: number,
+  activeCurrency: CurrencyCode,
+  opts?: { plus?: boolean },
+): { code: CurrencyCode; formatted: string }[] {
+  return CURRENCIES.filter((c) => c.code !== activeCurrency).map((c) => ({
+    code: c.code,
+    formatted: formatCurrency(amountInr, c.code, { plus: opts?.plus }),
+  }))
+}
+
 export interface PricingAddon {
   label: string
+  amountInr: number
   priceLabel: string
+  totalInr: number
   totalPrice: string
   description: string
   budgetValue: string
@@ -30,6 +81,7 @@ export interface PricingAddon {
 export interface PricingTier {
   id: string
   name: string
+  amountInr: number
   price: string
   eyebrow?: string
   badge?: string
@@ -45,10 +97,22 @@ export interface PricingTier {
 export const VIDEO_EDITING_ADDON_INFO = {
   eyebrow: 'Optional Post-Production Add-On',
   title: 'Full Video Editing',
-  priceLabel: '+₹5,000',
-  unitLabel: 'Extra per video package',
   summary:
-    'Add full post-production editing (cut, pacing, transitions, sound design, SFX and colour polish) to any video offer. Toggle it on any card above to update your package quote.',
+    'Add full post-production editing (cut, pacing, transitions, sound design, SFX and colour polish) to any video offer. Priced by video duration; toggle it on any card above to update your package quote.',
+  rates: [
+    {
+      id: 'short-video',
+      label: '15-20s Videos',
+      detail: '15s Ad & Brand Bundle',
+      amountInr: 2500,
+    },
+    {
+      id: 'long-video',
+      label: '30s & 2-Min Videos',
+      detail: '30s Ad & AI Micro Drama',
+      amountInr: 5000,
+    },
+  ],
 } as const
 
 export interface ShowreelChapter {
@@ -177,6 +241,7 @@ export const PRICING_TIERS: PricingTier[] = [
   {
     id: 'product-photography',
     name: 'AI Product Photography',
+    amountInr: 2500,
     price: '₹2,500',
     eyebrow: 'Introductory Offer',
     badge: '5 Stills',
@@ -193,6 +258,7 @@ export const PRICING_TIERS: PricingTier[] = [
   {
     id: 'video-advertisement',
     name: 'AI Video Ad (15s)',
+    amountInr: 5000,
     price: '₹5,000',
     eyebrow: 'Introductory Offer',
     badge: '15s Video',
@@ -205,10 +271,12 @@ export const PRICING_TIERS: PricingTier[] = [
     ],
     addon: {
       label: 'Video Editing',
-      priceLabel: '+₹5,000 extra',
-      totalPrice: '₹10,000',
+      amountInr: 2500,
+      priceLabel: '+₹2,500 extra',
+      totalInr: 7500,
+      totalPrice: '₹7,500',
       description: 'Cut, pacing, sound design & colour polish',
-      budgetValue: 'Starting around ₹10,000',
+      budgetValue: 'Starting around ₹7,500',
     },
     projectType: 'AI Video Advertisement (15s)',
     budgetValue: 'Starting around ₹5,000',
@@ -216,6 +284,7 @@ export const PRICING_TIERS: PricingTier[] = [
   {
     id: 'video-advertisement-30s',
     name: 'AI Video Ad (30s)',
+    amountInr: 10000,
     price: '₹10,000',
     eyebrow: 'Commercial Offer',
     badge: '30s Video',
@@ -228,7 +297,9 @@ export const PRICING_TIERS: PricingTier[] = [
     ],
     addon: {
       label: 'Video Editing',
+      amountInr: 5000,
       priceLabel: '+₹5,000 extra',
+      totalInr: 15000,
       totalPrice: '₹15,000',
       description: 'Cut, pacing, sound design & colour polish',
       budgetValue: 'Starting around ₹15,000',
@@ -239,6 +310,7 @@ export const PRICING_TIERS: PricingTier[] = [
   {
     id: 'brand-creative-bundle',
     name: 'Brand Creative Bundle',
+    amountInr: 12000,
     price: '₹12,000',
     eyebrow: 'Campaign Offer',
     badge: 'Complete Launch Pack',
@@ -252,10 +324,12 @@ export const PRICING_TIERS: PricingTier[] = [
     ],
     addon: {
       label: 'Video Editing',
-      priceLabel: '+₹5,000 extra',
-      totalPrice: '₹17,000',
-      description: 'Cut, pacing, sound design & colour polish for the promo film',
-      budgetValue: 'Starting around ₹17,000',
+      amountInr: 2500,
+      priceLabel: '+₹2,500 extra',
+      totalInr: 14500,
+      totalPrice: '₹14,500',
+      description: 'Cut, pacing, sound design & colour polish (15-20s film)',
+      budgetValue: 'Starting around ₹14,500',
     },
     projectType: 'Brand Creative Bundle',
     budgetValue: 'Starting around ₹12,000',
@@ -264,6 +338,7 @@ export const PRICING_TIERS: PricingTier[] = [
   {
     id: 'ai-micro-drama',
     name: 'AI Micro Drama (2 Mins)',
+    amountInr: 15000,
     price: '₹15,000',
     eyebrow: 'Narrative Production',
     badge: '2 Mins · Micro Drama',
@@ -280,7 +355,9 @@ export const PRICING_TIERS: PricingTier[] = [
     ],
     addon: {
       label: 'Video Editing',
+      amountInr: 5000,
       priceLabel: '+₹5,000 extra',
+      totalInr: 20000,
       totalPrice: '₹20,000',
       description: 'Full narrative cut, pacing, sound design & colour polish',
       budgetValue: 'Starting around ₹20,000',
@@ -332,12 +409,33 @@ export const PROJECT_TYPES = [
 export const BUDGET_OPTIONS = [
   'Starting around ₹2,500',
   'Starting around ₹5,000',
+  'Starting around ₹7,500',
   'Starting around ₹10,000',
   'Starting around ₹12,000',
+  'Starting around ₹14,500',
   'Starting around ₹15,000',
-  'Starting around ₹17,000',
   'Starting around ₹20,000',
   '₹25,000 - ₹50,000',
   '₹50,000+ / Agency Retainer',
   'To be discussed',
 ] as const
+
+const BUDGET_OPTION_INR: Partial<Record<(typeof BUDGET_OPTIONS)[number], number>> = {
+  'Starting around ₹2,500': 2500,
+  'Starting around ₹5,000': 5000,
+  'Starting around ₹7,500': 7500,
+  'Starting around ₹10,000': 10000,
+  'Starting around ₹12,000': 12000,
+  'Starting around ₹14,500': 14500,
+  'Starting around ₹15,000': 15000,
+  'Starting around ₹20,000': 20000,
+}
+
+export function formatBudgetOptionLabel(option: (typeof BUDGET_OPTIONS)[number]): string {
+  const inr = BUDGET_OPTION_INR[option]
+  if (!inr) return option
+  const conv = getSecondaryConversions(inr, 'INR')
+    .map((c) => c.formatted)
+    .join(' / ')
+  return `${option} (~${conv})`
+}

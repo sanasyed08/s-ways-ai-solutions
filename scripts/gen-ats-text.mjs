@@ -293,14 +293,23 @@ if (D.BRANDS.length) {
 
 // pricing tiers
 if (D.PRICING_TIERS.length) {
+  const fmtConv = (inr) =>
+    typeof ST.getSecondaryConversions === 'function'
+      ? ` (approx. ${ST.getSecondaryConversions(inr, 'INR')
+          .map((c) => c.formatted)
+          .join(', ')})`
+      : ''
   p('<h2>Pricing &amp; Packages</h2><ul>')
   for (const tier of D.PRICING_TIERS) {
     const feats = Array.isArray(tier.features) ? tier.features.join('; ') : ''
+    const baseConv = typeof tier.amountInr === 'number' ? fmtConv(tier.amountInr) : ''
+    const addonConv =
+      tier.addon && typeof tier.addon.totalInr === 'number' ? fmtConv(tier.addon.totalInr) : ''
     const addonTxt = tier.addon
-      ? ` Optional add-on: ${tier.addon.label} (${tier.addon.priceLabel}, total ${tier.addon.totalPrice}).`
+      ? ` Optional add-on: ${tier.addon.label} (${tier.addon.priceLabel}, total ${tier.addon.totalPrice}${addonConv}).`
       : ''
     p(
-      `<li><strong>${esc(tier.name)} (${esc(tier.price)})</strong>: ${esc(tier.summary)}${feats ? ' Includes: ' + esc(feats) + '.' : ''}${esc(addonTxt)}</li>`,
+      `<li><strong>${esc(tier.name)} (${esc(tier.price + baseConv)})</strong>: ${esc(tier.summary)}${feats ? ' Includes: ' + esc(feats) + '.' : ''}${esc(addonTxt)}</li>`,
     )
   }
   p('</ul>')
