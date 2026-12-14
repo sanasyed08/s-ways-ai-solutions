@@ -115,6 +115,22 @@ export const VIDEO_EDITING_ADDON_INFO = {
   ],
 } as const
 
+export const PAYMENT_DELIVERY_POLICY = {
+  eyebrow: 'Studio Policy',
+  title: 'Payment & Final Delivery Policy',
+  stages: [
+    { num: '01', label: 'Preview or watermarked delivery' },
+    { num: '02', label: '100% cleared: final high-res release' },
+  ],
+  paragraphs: [
+    'All projects will be delivered in preview or watermarked format until the full payment has been received.',
+    'The final high-resolution files, complete deliverables, and project assets will be shared only after 100% of the agreed project payment has been cleared.',
+  ],
+  enforcement: 'This policy applies to all projects without exception.',
+  shortNotice:
+    'All projects will be delivered in preview or watermarked format until the full payment has been received. Final high-resolution files, complete deliverables, and project assets are shared only after 100% payment clearance, without exception.',
+} as const
+
 export interface ShowreelChapter {
   time: number
   label: string

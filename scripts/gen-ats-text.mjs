@@ -83,6 +83,7 @@ const D = {
   WORKFLOWS: WF.WORKFLOWS,
   CHARACTER: CH.CHARACTER,
   PRICING_TIERS: ST.PRICING_TIERS || [],
+  PAYMENT_DELIVERY_POLICY: ST.PAYMENT_DELIVERY_POLICY || null,
   DEF: TX.DEF,
   DEF_LIST: TX.DEF_LIST,
   EMAIL: SOC.EMAIL,
@@ -313,6 +314,17 @@ if (D.PRICING_TIERS.length) {
     )
   }
   p('</ul>')
+}
+
+// payment & final delivery policy
+if (D.PAYMENT_DELIVERY_POLICY) {
+  p(`<h3>${esc(D.PAYMENT_DELIVERY_POLICY.title)}</h3>`)
+  for (const para of D.PAYMENT_DELIVERY_POLICY.paragraphs || []) {
+    p(`<p>${esc(para)}</p>`)
+  }
+  if (D.PAYMENT_DELIVERY_POLICY.enforcement) {
+    p(`<p><strong>${esc(D.PAYMENT_DELIVERY_POLICY.enforcement)}</strong></p>`)
+  }
 }
 
 // contact

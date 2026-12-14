@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { ArrowUpRight, Check } from 'lucide-react'
+import { ArrowUpRight, Check, Lock, ShieldCheck } from 'lucide-react'
 import {
   CURRENCIES,
   type CurrencyCode,
+  PAYMENT_DELIVERY_POLICY,
   PRICING_TIERS,
   VIDEO_EDITING_ADDON_INFO,
   formatCurrency,
@@ -333,6 +334,52 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
             })}
           </div>
         </div>
+
+        <aside
+          id="payment-policy"
+          aria-labelledby="payment-policy-heading"
+          className="mt-6 scroll-mt-24 border border-ink-500 border-l-2 border-l-green bg-canvas px-6 py-6 lg:px-7 lg:py-7"
+        >
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-4">
+              <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wideish text-green">
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                {PAYMENT_DELIVERY_POLICY.eyebrow}
+              </p>
+              <h3
+                id="payment-policy-heading"
+                className="mt-2 font-display text-lg font-semibold tracking-tight text-paper sm:text-xl"
+              >
+                {PAYMENT_DELIVERY_POLICY.title}
+              </h3>
+              <ol className="mt-4 space-y-2 border-t border-ink-500/70 pt-4">
+                {PAYMENT_DELIVERY_POLICY.stages.map((stage) => (
+                  <li
+                    key={stage.num}
+                    className="flex items-baseline gap-2.5 font-mono text-[10px] uppercase tracking-wideish text-muted"
+                  >
+                    <span className="font-semibold text-green">{stage.num}</span>
+                    <span>{stage.label}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="lg:col-span-8 lg:border-l lg:border-ink-500/70 lg:pl-7">
+              <div className="max-w-[66ch] space-y-3 text-sm leading-relaxed text-paper/90">
+                {PAYMENT_DELIVERY_POLICY.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+              <div className="mt-5 flex items-start gap-2.5 border-t border-ink-500/70 pt-4">
+                <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-green" aria-hidden="true" />
+                <p className="font-mono text-xs font-medium leading-relaxed text-paper">
+                  {PAYMENT_DELIVERY_POLICY.enforcement}
+                </p>
+              </div>
+            </div>
+          </div>
+        </aside>
 
         <p className="mt-6 border-l-2 border-green/70 pl-4 font-mono text-xs leading-relaxed text-muted">
           {PRICING_DISCLAIMER}

@@ -9,6 +9,7 @@ import {
   Mail,
   MessageCircle,
   Send,
+  ShieldCheck,
 } from 'lucide-react'
 import { useT } from '../data/runtime'
 import {
@@ -22,7 +23,12 @@ import {
   STUDIO_NAME,
   WHATSAPP_NUMBER,
 } from '../data/social'
-import { BUDGET_OPTIONS, PROJECT_TYPES, formatBudgetOptionLabel } from '../data/studio'
+import {
+  BUDGET_OPTIONS,
+  PAYMENT_DELIVERY_POLICY,
+  PROJECT_TYPES,
+  formatBudgetOptionLabel,
+} from '../data/studio'
 
 interface EnquirySectionProps {
   presetProjectType?: string
@@ -538,6 +544,24 @@ export function EnquirySection({
                   <span>{validationError}</span>
                 </div>
               )}
+
+              <div className="border border-snow/15 border-l-2 border-l-skyBlue bg-charcoal/80 px-4 py-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wideish text-skyBlue">
+                    <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    {PAYMENT_DELIVERY_POLICY.title}
+                  </p>
+                  <a
+                    href="#payment-policy"
+                    className="font-mono text-[10px] uppercase tracking-wideish text-snow/65 underline-offset-4 transition-colors hover:text-skyBlue hover:underline"
+                  >
+                    View Full Policy
+                  </a>
+                </div>
+                <p className="mt-1.5 text-xs leading-relaxed text-snow/80">
+                  {PAYMENT_DELIVERY_POLICY.shortNotice}
+                </p>
+              </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <button

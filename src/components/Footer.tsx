@@ -11,6 +11,7 @@ const FOOTER_LINKS = [
   { href: '#case-studies', label: 'Case Studies' },
   { href: '#approach', label: 'Process' },
   { href: '#pricing', label: 'Pricing' },
+  { href: '#payment-policy', label: 'Payment Policy' },
   { href: '#about', label: 'About' },
   { href: '#contact', label: 'Start a Project' },
 ]
@@ -27,19 +28,19 @@ export default function Footer() {
     <footer className="site-footer border-t border-skyBlue/20 bg-[#050507] text-snow">
       <div className="container-site py-12">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
-          <div className="space-y-3">
+          <div className="shrink-0 space-y-3">
             <BrandLogo size="md" tone="dark" />
-            <p className="max-w-sm font-mono text-[11px] uppercase tracking-wideish text-snow/65">
+            <p className="max-w-[250px] font-mono text-[11px] uppercase tracking-wideish text-snow/65">
               Ideas Into Visuals. Products Into Experiences.
             </p>
           </div>
 
-          <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-2.5">
+          <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-4 gap-y-2.5 lg:justify-end">
             {FOOTER_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="font-mono text-[11px] uppercase tracking-wideish text-snow/70 transition-colors hover:text-skyBlue"
+                className="whitespace-nowrap font-mono text-[11px] uppercase tracking-wideish text-snow/70 transition-colors hover:text-skyBlue"
               >
                 {link.label}
               </a>
