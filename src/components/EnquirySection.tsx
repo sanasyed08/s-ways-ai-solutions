@@ -27,6 +27,7 @@ import { BUDGET_OPTIONS, PROJECT_TYPES } from '../data/studio'
 interface EnquirySectionProps {
   presetProjectType?: string
   presetBudget?: string
+  presetAddonNote?: string
 }
 
 type SubmitState = 'idle' | 'submitting' | 'sent' | 'dispatched' | 'ready_to_share' | 'error'
@@ -59,7 +60,11 @@ function buildBriefText(f: FormFields): string {
   ].join('\n')
 }
 
-export function EnquirySection({ presetProjectType, presetBudget }: EnquirySectionProps) {
+export function EnquirySection({
+  presetProjectType,
+  presetBudget,
+  presetAddonNote,
+}: EnquirySectionProps) {
   const t = useT()
   const email = t('social.email', EMAIL).trim()
   const whatsappRaw = t('social.whatsapp', WHATSAPP_NUMBER).trim()
@@ -75,18 +80,27 @@ export function EnquirySection({ presetProjectType, presetBudget }: EnquirySecti
     whatsapp: '',
     projectType: presetProjectType || PROJECT_TYPES[0],
     budget: presetBudget || BUDGET_OPTIONS[1],
-    description: '',
+    description: presetAddonNote ? `${presetAddonNote}\n` : '',
   })
 
-  const [lastPresetKey, setLastPresetKey] = useState(`${presetProjectType ?? ''}|${presetBudget ?? ''}`)
-  const currentPresetKey = `${presetProjectType ?? ''}|${presetBudget ?? ''}`
-  if (currentPresetKey !== lastPresetKey && (presetProjectType || presetBudget)) {
+  const [lastPresetKey, setLastPresetKey] = useState(
+    `${presetProjectType ?? ''}|${presetBudget ?? ''}|${presetAddonNote ?? ''}`,
+  )
+  const currentPresetKey = `${presetProjectType ?? ''}|${presetBudget ?? ''}|${presetAddonNote ?? ''}`
+  if (currentPresetKey !== lastPresetKey && (presetProjectType || presetBudget || presetAddonNote)) {
     setLastPresetKey(currentPresetKey)
-    setFields((prev) => ({
-      ...prev,
-      projectType: presetProjectType || prev.projectType,
-      budget: presetBudget || prev.budget,
-    }))
+    setFields((prev) => {
+      const cleaned = prev.description.replace(/^Selected add-on:[^\n]*\n?/, '')
+      const nextDescription = presetAddonNote
+        ? `${presetAddonNote}\n${cleaned}`
+        : cleaned
+      return {
+        ...prev,
+        projectType: presetProjectType || prev.projectType,
+        budget: presetBudget || prev.budget,
+        description: nextDescription,
+      }
+    })
   }
 
   const [submitState, setSubmitState] = useState<SubmitState>('idle')

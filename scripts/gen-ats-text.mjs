@@ -296,7 +296,12 @@ if (D.PRICING_TIERS.length) {
   p('<h2>Pricing &amp; Packages</h2><ul>')
   for (const tier of D.PRICING_TIERS) {
     const feats = Array.isArray(tier.features) ? tier.features.join('; ') : ''
-    p(`<li><strong>${esc(tier.name)} (${esc(tier.price)})</strong>: ${esc(tier.summary)}${feats ? ' Includes: ' + esc(feats) + '.' : ''}</li>`)
+    const addonTxt = tier.addon
+      ? ` Optional add-on: ${tier.addon.label} (${tier.addon.priceLabel}, total ${tier.addon.totalPrice}).`
+      : ''
+    p(
+      `<li><strong>${esc(tier.name)} (${esc(tier.price)})</strong>: ${esc(tier.summary)}${feats ? ' Includes: ' + esc(feats) + '.' : ''}${esc(addonTxt)}</li>`,
+    )
   }
   p('</ul>')
 }

@@ -16,14 +16,15 @@ export default function HomePage() {
   const [enquiryPreset, setEnquiryPreset] = useState<{
     projectType?: string
     budget?: string
+    addonNote?: string
   }>({})
 
   const handleSelectService = (serviceTitle: string) => {
     setEnquiryPreset((prev) => ({ ...prev, projectType: serviceTitle }))
   }
 
-  const handleSelectPackage = (projectType: string, budget: string) => {
-    setEnquiryPreset({ projectType, budget })
+  const handleSelectPackage = (projectType: string, budget: string, addonNote?: string) => {
+    setEnquiryPreset({ projectType, budget, addonNote: addonNote ?? '' })
   }
 
   const all: { k: string; node: ReactNode }[] = [
@@ -49,6 +50,7 @@ export default function HomePage() {
           key="contact"
           presetProjectType={enquiryPreset.projectType}
           presetBudget={enquiryPreset.budget}
+          presetAddonNote={enquiryPreset.addonNote}
         />
       ),
     },

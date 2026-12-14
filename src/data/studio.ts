@@ -19,6 +19,14 @@ export interface ProcessStep {
   description: string
 }
 
+export interface PricingAddon {
+  label: string
+  priceLabel: string
+  totalPrice: string
+  description: string
+  budgetValue: string
+}
+
 export interface PricingTier {
   id: string
   name: string
@@ -28,10 +36,20 @@ export interface PricingTier {
   summary: string
   highlights?: string[]
   features: string[]
+  addon?: PricingAddon
   projectType: string
   budgetValue: string
   featured?: boolean
 }
+
+export const VIDEO_EDITING_ADDON_INFO = {
+  eyebrow: 'Optional Post-Production Add-On',
+  title: 'Full Video Editing',
+  priceLabel: '+₹5,000',
+  unitLabel: 'Extra per video package',
+  summary:
+    'Add full post-production editing (cut, pacing, transitions, sound design, SFX and colour polish) to any video offer. Toggle it on any card above to update your package quote.',
+} as const
 
 export interface ShowreelChapter {
   time: number
@@ -182,9 +200,16 @@ export const PRICING_TIERS: PricingTier[] = [
     features: [
       '15-second AI promotional video',
       'AI-generated commercial scenes',
-      'Basic editing and sound',
+      'HD social-ready delivery',
       '1 revision round',
     ],
+    addon: {
+      label: 'Video Editing',
+      priceLabel: '+₹5,000 extra',
+      totalPrice: '₹10,000',
+      description: 'Cut, pacing, sound design & colour polish',
+      budgetValue: 'Starting around ₹10,000',
+    },
     projectType: 'AI Video Advertisement (15s)',
     budgetValue: 'Starting around ₹5,000',
   },
@@ -198,9 +223,16 @@ export const PRICING_TIERS: PricingTier[] = [
     features: [
       '30-second AI commercial video',
       'Multi-scene story and visual continuity',
-      'Commercial editing, pacing and sound',
+      'AI-generated commercial shots',
       '1 revision round',
     ],
+    addon: {
+      label: 'Video Editing',
+      priceLabel: '+₹5,000 extra',
+      totalPrice: '₹15,000',
+      description: 'Cut, pacing, sound design & colour polish',
+      budgetValue: 'Starting around ₹15,000',
+    },
     projectType: 'AI Video Advertisement (30s)',
     budgetValue: 'Starting around ₹10,000',
   },
@@ -213,11 +245,18 @@ export const PRICING_TIERS: PricingTier[] = [
     summary: 'A unified film and still asset suite built for multi-channel brand launches.',
     highlights: ['15-20s Film', '4 Product Stills', '3 Social Creatives'],
     features: [
-      'One 15-20 second promotional video',
+      'One 15-20 second AI promotional video',
       'Four product images',
       'Three social media creatives',
       '1 revision round',
     ],
+    addon: {
+      label: 'Video Editing',
+      priceLabel: '+₹5,000 extra',
+      totalPrice: '₹17,000',
+      description: 'Cut, pacing, sound design & colour polish for the promo film',
+      budgetValue: 'Starting around ₹17,000',
+    },
     projectType: 'Brand Creative Bundle',
     budgetValue: 'Starting around ₹12,000',
     featured: true,
@@ -234,11 +273,18 @@ export const PRICING_TIERS: PricingTier[] = [
     features: [
       '2-minute AI micro drama video',
       'Consistent character and scene direction',
-      'Cinematic editing, pacing and sound design',
+      'Multi-scene AI narrative shots',
       'Vertical (9:16) or widescreen delivery',
       '2 revision rounds included',
       '5 structured feedback rounds',
     ],
+    addon: {
+      label: 'Video Editing',
+      priceLabel: '+₹5,000 extra',
+      totalPrice: '₹20,000',
+      description: 'Full narrative cut, pacing, sound design & colour polish',
+      budgetValue: 'Starting around ₹20,000',
+    },
     projectType: 'AI Micro Drama (2 Mins)',
     budgetValue: 'Starting around ₹15,000',
     featured: true,
@@ -289,6 +335,8 @@ export const BUDGET_OPTIONS = [
   'Starting around ₹10,000',
   'Starting around ₹12,000',
   'Starting around ₹15,000',
+  'Starting around ₹17,000',
+  'Starting around ₹20,000',
   '₹25,000 - ₹50,000',
   '₹50,000+ / Agency Retainer',
   'To be discussed',
