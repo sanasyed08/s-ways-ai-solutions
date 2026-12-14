@@ -82,6 +82,7 @@ const D = {
   BRANDS: BR.BRANDS,
   WORKFLOWS: WF.WORKFLOWS,
   CHARACTER: CH.CHARACTER,
+  SERVICES: ST.SERVICES || [],
   PRICING_TIERS: ST.PRICING_TIERS || [],
   PAYMENT_DELIVERY_POLICY: ST.PAYMENT_DELIVERY_POLICY || null,
   DEF: TX.DEF,
@@ -292,25 +293,47 @@ if (D.BRANDS.length) {
   p('</ul>')
 }
 
+// services + kickoff advances
+const fmtConv = (inr) =>
+  typeof ST.getSecondaryConversions === 'function'
+    ? ` (approx. ${ST.getSecondaryConversions(inr, 'INR')
+        .map((c) => c.formatted)
+        .join(', ')})`
+    : ''
+const fmtInr = (inr) =>
+  typeof ST.formatCurrency === 'function' ? ST.formatCurrency(inr, 'INR') : `₹${inr}`
+
+if (D.SERVICES.length) {
+  p('<h2>Services &amp; Minimal Kickoff Advances</h2><ul>')
+  for (const svc of D.SERVICES) {
+    const advTxt =
+      typeof svc.advanceInr === 'number'
+        ? svc.advanceMaxInr
+          ? ` Kickoff advance before work starts: ${fmtInr(svc.advanceInr)} to ${fmtInr(svc.advanceMaxInr)} (100% adjusted into final invoice).`
+          : ` Kickoff advance before work starts: ${fmtInr(svc.advanceInr)}${fmtConv(svc.advanceInr)} (100% adjusted into final invoice).`
+        : ''
+    p(`<li><strong>${esc(svc.title)}</strong>: ${esc(svc.description)}${esc(advTxt)}</li>`)
+  }
+  p('</ul>')
+}
+
 // pricing tiers
 if (D.PRICING_TIERS.length) {
-  const fmtConv = (inr) =>
-    typeof ST.getSecondaryConversions === 'function'
-      ? ` (approx. ${ST.getSecondaryConversions(inr, 'INR')
-          .map((c) => c.formatted)
-          .join(', ')})`
-      : ''
   p('<h2>Pricing &amp; Packages</h2><ul>')
   for (const tier of D.PRICING_TIERS) {
     const feats = Array.isArray(tier.features) ? tier.features.join('; ') : ''
     const baseConv = typeof tier.amountInr === 'number' ? fmtConv(tier.amountInr) : ''
+    const advTxt =
+      typeof tier.advanceInr === 'number'
+        ? ` Kickoff advance: ${fmtInr(tier.advanceInr)}${fmtConv(tier.advanceInr)} before work starts (deducted from final total).`
+        : ''
     const addonConv =
       tier.addon && typeof tier.addon.totalInr === 'number' ? fmtConv(tier.addon.totalInr) : ''
     const addonTxt = tier.addon
       ? ` Optional add-on: ${tier.addon.label} (${tier.addon.priceLabel}, total ${tier.addon.totalPrice}${addonConv}).`
       : ''
     p(
-      `<li><strong>${esc(tier.name)} (${esc(tier.price + baseConv)})</strong>: ${esc(tier.summary)}${feats ? ' Includes: ' + esc(feats) + '.' : ''}${esc(addonTxt)}</li>`,
+      `<li><strong>${esc(tier.name)} (${esc(tier.price + baseConv)})</strong>: ${esc(tier.summary)}${feats ? ' Includes: ' + esc(feats) + '.' : ''}${esc(advTxt)}${esc(addonTxt)}</li>`,
     )
   }
   p('</ul>')

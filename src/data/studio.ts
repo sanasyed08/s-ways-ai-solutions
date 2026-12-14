@@ -11,6 +11,9 @@ export interface ServiceItem {
   deliverables: string[]
   projectType: string
   suggestedBudget: string
+  advanceInr: number
+  advanceMaxInr?: number
+  advanceTiers?: { label: string; amountInr: number }[]
 }
 
 export interface ProcessStep {
@@ -83,6 +86,7 @@ export interface PricingTier {
   name: string
   amountInr: number
   price: string
+  advanceInr: number
   eyebrow?: string
   badge?: string
   summary: string
@@ -115,20 +119,30 @@ export const VIDEO_EDITING_ADDON_INFO = {
   ],
 } as const
 
+export const ADVANCE_PAYMENT_INFO = {
+  eyebrow: 'Instant Kickoff Advance',
+  headline: 'Minimal upfront advance required before starting any work.',
+  summary:
+    'Every service starts with a small kickoff advance (₹500 to ₹2,500 depending on the service) that is 100% adjusted into your final invoice. Submit your brief and receive your private payment link immediately to lock your slot.',
+  note: '100% adjusted into your final invoice · Private payment link sent right after brief confirmation',
+} as const
+
 export const PAYMENT_DELIVERY_POLICY = {
   eyebrow: 'Studio Policy',
   title: 'Payment & Final Delivery Policy',
   stages: [
-    { num: '01', label: 'Preview or watermarked delivery' },
-    { num: '02', label: '100% cleared: final high-res release' },
+    { num: '01', label: 'Minimal kickoff advance before work starts' },
+    { num: '02', label: 'Preview or watermarked delivery' },
+    { num: '03', label: '100% cleared: final high-res release' },
   ],
   paragraphs: [
+    'All services require a minimal upfront advance payment (₹500 to ₹2,500 depending on the service, 100% adjusted into the final invoice) before any creative work, concepting, or AI production begins. A private payment link is sent immediately after your project brief is received.',
     'All projects will be delivered in preview or watermarked format until the full payment has been received.',
     'The final high-resolution files, complete deliverables, and project assets will be shared only after 100% of the agreed project payment has been cleared.',
   ],
   enforcement: 'This policy applies to all projects without exception.',
   shortNotice:
-    'All projects will be delivered in preview or watermarked format until the full payment has been received. Final high-resolution files, complete deliverables, and project assets are shared only after 100% payment clearance, without exception.',
+    'Every service starts with a minimal upfront advance (₹500 to ₹2,500, 100% adjusted into your final invoice) via a private payment link sent right after brief submission. All projects are delivered in preview or watermarked format until full payment is received, and final high-resolution files are shared only after 100% payment clearance, without exception.',
 } as const
 
 export interface ShowreelChapter {
@@ -177,6 +191,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     projectType: 'AI Product Photography',
     suggestedBudget: 'Starting around ₹2,500',
+    advanceInr: 500,
   },
   {
     id: 'ai-video-advertisements',
@@ -192,6 +207,13 @@ export const SERVICES: ServiceItem[] = [
     ],
     projectType: 'AI Video Advertisement (15s)',
     suggestedBudget: 'Starting around ₹5,000',
+    advanceInr: 1000,
+    advanceMaxInr: 2500,
+    advanceTiers: [
+      { label: '15s Ad', amountInr: 1000 },
+      { label: '30s Ad', amountInr: 1500 },
+      { label: '2-Min Drama', amountInr: 2500 },
+    ],
   },
   {
     id: 'brand-campaign-creatives',
@@ -207,6 +229,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     projectType: 'Brand Campaign Creatives',
     suggestedBudget: 'Starting around ₹12,000',
+    advanceInr: 2000,
   },
   {
     id: 'ecommerce-visual-systems',
@@ -222,6 +245,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     projectType: 'E-commerce Visual System',
     suggestedBudget: 'Starting around ₹5,000',
+    advanceInr: 1000,
   },
 ]
 
@@ -259,6 +283,7 @@ export const PRICING_TIERS: PricingTier[] = [
     name: 'AI Product Photography',
     amountInr: 2500,
     price: '₹2,500',
+    advanceInr: 500,
     eyebrow: 'Introductory Offer',
     badge: '5 Stills',
     summary: 'Ideal for D2C launches, product listings and refresh shoots.',
@@ -276,6 +301,7 @@ export const PRICING_TIERS: PricingTier[] = [
     name: 'AI Video Ad (15s)',
     amountInr: 5000,
     price: '₹5,000',
+    advanceInr: 1000,
     eyebrow: 'Introductory Offer',
     badge: '15s Video',
     summary: 'Built for paid social campaigns, reels and fast product reveals.',
@@ -302,6 +328,7 @@ export const PRICING_TIERS: PricingTier[] = [
     name: 'AI Video Ad (30s)',
     amountInr: 10000,
     price: '₹10,000',
+    advanceInr: 1500,
     eyebrow: 'Commercial Offer',
     badge: '30s Video',
     summary: 'Full 30-second commercial film for hero ads, launches and brand storytelling.',
@@ -328,6 +355,7 @@ export const PRICING_TIERS: PricingTier[] = [
     name: 'Brand Creative Bundle',
     amountInr: 12000,
     price: '₹12,000',
+    advanceInr: 2000,
     eyebrow: 'Campaign Offer',
     badge: 'Complete Launch Pack',
     summary: 'A unified film and still asset suite built for multi-channel brand launches.',
@@ -356,6 +384,7 @@ export const PRICING_TIERS: PricingTier[] = [
     name: 'AI Micro Drama (2 Mins)',
     amountInr: 15000,
     price: '₹15,000',
+    advanceInr: 2500,
     eyebrow: 'Narrative Production',
     badge: '2 Mins · Micro Drama',
     summary:
@@ -445,6 +474,32 @@ const BUDGET_OPTION_INR: Partial<Record<(typeof BUDGET_OPTIONS)[number], number>
   'Starting around ₹14,500': 14500,
   'Starting around ₹15,000': 15000,
   'Starting around ₹20,000': 20000,
+}
+
+export const PROJECT_TYPE_ADVANCE_INR: Record<(typeof PROJECT_TYPES)[number], number> = {
+  'AI Product Photography': 500,
+  'AI Video Advertisement (15s)': 1000,
+  'AI Video Advertisement (30s)': 1500,
+  'Brand Creative Bundle': 2000,
+  'AI Micro Drama (2 Mins)': 2500,
+  'Brand Campaign Creatives': 2000,
+  'E-commerce Visual System': 1000,
+  'Custom Commercial Production': 2000,
+}
+
+export function getProjectAdvanceInr(projectType: string): number {
+  return (
+    PROJECT_TYPE_ADVANCE_INR[projectType as (typeof PROJECT_TYPES)[number]] ??
+    PROJECT_TYPE_ADVANCE_INR['AI Video Advertisement (15s)']
+  )
+}
+
+export function formatAdvanceBriefLabel(amountInr: number): string {
+  const inrLabel = formatCurrency(amountInr, 'INR')
+  const conv = getSecondaryConversions(amountInr, 'INR')
+    .map((c) => c.formatted)
+    .join(' / ')
+  return `${inrLabel} (~${conv})`
 }
 
 export function formatBudgetOptionLabel(option: (typeof BUDGET_OPTIONS)[number]): string {

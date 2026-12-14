@@ -14,12 +14,23 @@ const PRICING_DISCLAIMER =
   'Final pricing depends on creative complexity, production requirements and deliverables. GBP, AED, USD and EUR figures are approximate conversions from INR.'
 
 interface PricingSectionProps {
+  currency?: CurrencyCode
+  onCurrencyChange?: (code: CurrencyCode) => void
   onSelectPackage?: (projectType: string, budget: string, addonNote?: string) => void
 }
 
-export function PricingSection({ onSelectPackage }: PricingSectionProps) {
+export function PricingSection({
+  currency: controlledCurrency,
+  onCurrencyChange,
+  onSelectPackage,
+}: PricingSectionProps) {
   const [selectedAddons, setSelectedAddons] = useState<Record<string, boolean>>({})
-  const [currency, setCurrency] = useState<CurrencyCode>('INR')
+  const [localCurrency, setLocalCurrency] = useState<CurrencyCode>('INR')
+  const currency = controlledCurrency ?? localCurrency
+  const setCurrency = (code: CurrencyCode) => {
+    setLocalCurrency(code)
+    onCurrencyChange?.(code)
+  }
 
   const toggleAddon = (tierId: string) => {
     setSelectedAddons((prev) => ({ ...prev, [tierId]: !prev[tierId] }))
@@ -36,7 +47,7 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-muted">
-            Introductory starting rates for D2C product shoots, 15s and 30s commercial ads, launch bundles and 2-minute AI micro dramas. Optional video editing is +₹2,500 for 15-20s videos and +₹5,000 for 30s and 2-min films.
+            Start any package with a minimal upfront advance (₹500 to ₹2,500, 100% deducted from your final total) before production begins. Optional video editing is +₹2,500 for 15-20s videos and +₹5,000 for 30s and 2-min films.
           </p>
         </div>
 
@@ -87,6 +98,10 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
               approx: currency !== 'INR',
             })
             const secondaryPrices = getSecondaryConversions(activeInr, currency)
+            const advanceFormatted = formatCurrency(pkg.advanceInr, currency, {
+              approx: currency !== 'INR',
+            })
+            const advanceSecondary = getSecondaryConversions(pkg.advanceInr, currency)
             const activeBudget = withAddon && pkg.addon ? pkg.addon.budgetValue : pkg.budgetValue
             const addonDisplayLabel = pkg.addon
               ? `${formatCurrency(pkg.addon.amountInr, currency, {
@@ -176,6 +191,47 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
                     >
                       {currency === 'INR' ? '≈ ' : ''}
                       {secondaryPrices.map((item) => item.formatted).join(' · ')}
+                    </p>
+                  </div>
+
+                  <div
+                    data-pricing-advance={pkg.id}
+                    className={`mt-4 border px-3.5 py-2.5 ${
+                      pkg.featured
+                        ? 'border-skyBlue/35 bg-skyBlue/10'
+                        : 'border-green/35 bg-green/[0.06]'
+                    }`}
+                  >
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span
+                        className={`font-mono text-[10px] uppercase tracking-wideish ${
+                          pkg.featured ? 'text-skyBlue' : 'text-green'
+                        }`}
+                      >
+                        Kickoff Advance
+                      </span>
+                      <span
+                        className={`font-mono text-sm font-semibold tabular-nums ${
+                          pkg.featured ? 'text-skyBlue' : 'text-paper'
+                        }`}
+                      >
+                        {advanceFormatted}
+                      </span>
+                    </div>
+                    <p
+                      className={`mt-1 text-[11px] leading-snug ${
+                        pkg.featured ? 'text-snow/75' : 'text-muted'
+                      }`}
+                    >
+                      Before work starts · Deducted from final total
+                    </p>
+                    <p
+                      className={`mt-1 font-mono text-[10px] leading-snug tabular-nums ${
+                        pkg.featured ? 'text-snow/60' : 'text-muted/90'
+                      }`}
+                    >
+                      {currency === 'INR' ? '≈ ' : ''}
+                      {advanceSecondary.map((item) => item.formatted).join(' · ')}
                     </p>
                   </div>
 
@@ -283,7 +339,7 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
                     onClick={() => onSelectPackage?.(pkg.projectType, activeBudget, activeAddonNote)}
                     className={`w-full ${pkg.featured ? 'btn-green-dark' : 'btn-ghost'}`}
                   >
-                    Discuss Your Project
+                    Start with {advanceFormatted} Advance
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 </div>

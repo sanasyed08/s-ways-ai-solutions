@@ -10,17 +10,24 @@ import { TechnologySection } from '../components/TechnologySection'
 import About from '../components/About'
 import { EnquirySection } from '../components/EnquirySection'
 import { useRuntime } from '../data/runtime'
+import type { CurrencyCode } from '../data/studio'
 
 export default function HomePage() {
   const { content } = useRuntime()
+  const [currency, setCurrency] = useState<CurrencyCode>('INR')
   const [enquiryPreset, setEnquiryPreset] = useState<{
     projectType?: string
     budget?: string
     addonNote?: string
   }>({})
 
-  const handleSelectService = (serviceTitle: string) => {
-    setEnquiryPreset((prev) => ({ ...prev, projectType: serviceTitle }))
+  const handleSelectService = (serviceTitle: string, suggestedBudget?: string) => {
+    setEnquiryPreset((prev) => ({
+      ...prev,
+      projectType: serviceTitle,
+      budget: suggestedBudget || prev.budget,
+      addonNote: '',
+    }))
   }
 
   const handleSelectPackage = (projectType: string, budget: string, addonNote?: string) => {
@@ -32,14 +39,28 @@ export default function HomePage() {
     { k: 'showreel', node: <ShowreelSection key="showreel" /> },
     {
       k: 'services',
-      node: <ServicesSection key="services" onSelectService={handleSelectService} />,
+      node: (
+        <ServicesSection
+          key="services"
+          currency={currency}
+          onCurrencyChange={setCurrency}
+          onSelectService={handleSelectService}
+        />
+      ),
     },
     { k: 'selected-work', node: <SelectedWorkSection key="selected-work" /> },
     { k: 'case-studies', node: <CaseStudiesSection key="case-studies" /> },
     { k: 'approach', node: <ProductionApproachSection key="approach" /> },
     {
       k: 'pricing',
-      node: <PricingSection key="pricing" onSelectPackage={handleSelectPackage} />,
+      node: (
+        <PricingSection
+          key="pricing"
+          currency={currency}
+          onCurrencyChange={setCurrency}
+          onSelectPackage={handleSelectPackage}
+        />
+      ),
     },
     { k: 'technology', node: <TechnologySection key="technology" /> },
     { k: 'about', node: <About key="about" /> },
@@ -48,6 +69,7 @@ export default function HomePage() {
       node: (
         <EnquirySection
           key="contact"
+          currency={currency}
           presetProjectType={enquiryPreset.projectType}
           presetBudget={enquiryPreset.budget}
           presetAddonNote={enquiryPreset.addonNote}

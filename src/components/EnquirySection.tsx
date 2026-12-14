@@ -10,6 +10,7 @@ import {
   MessageCircle,
   Send,
   ShieldCheck,
+  Zap,
 } from 'lucide-react'
 import { useT } from '../data/runtime'
 import {
@@ -25,12 +26,18 @@ import {
 } from '../data/social'
 import {
   BUDGET_OPTIONS,
+  type CurrencyCode,
   PAYMENT_DELIVERY_POLICY,
   PROJECT_TYPES,
+  formatAdvanceBriefLabel,
   formatBudgetOptionLabel,
+  formatCurrency,
+  getProjectAdvanceInr,
+  getSecondaryConversions,
 } from '../data/studio'
 
 interface EnquirySectionProps {
+  currency?: CurrencyCode
   presetProjectType?: string
   presetBudget?: string
   presetAddonNote?: string
@@ -49,6 +56,7 @@ interface FormFields {
 }
 
 function buildBriefText(f: FormFields): string {
+  const advanceInr = getProjectAdvanceInr(f.projectType)
   return [
     `New Project Enquiry for ${STUDIO_NAME}`,
     '----------------------------------------',
@@ -58,6 +66,7 @@ function buildBriefText(f: FormFields): string {
     `WhatsApp: ${f.whatsapp.trim() || 'Not provided'}`,
     `Project Type: ${f.projectType}`,
     `Estimated Budget: ${f.budget}`,
+    `Minimal Kickoff Advance: ${formatAdvanceBriefLabel(advanceInr)} (before work starts, 100% adjusted into final invoice)`,
     '',
     'Project Description:',
     f.description.trim(),
@@ -67,6 +76,7 @@ function buildBriefText(f: FormFields): string {
 }
 
 export function EnquirySection({
+  currency = 'INR',
   presetProjectType,
   presetBudget,
   presetAddonNote,
@@ -132,6 +142,13 @@ export function EnquirySection({
   }
 
   const briefText = buildBriefText(fields)
+  const activeAdvanceInr = getProjectAdvanceInr(fields.projectType)
+  const activeAdvanceDisplay = formatCurrency(activeAdvanceInr, currency, {
+    approx: currency !== 'INR',
+  })
+  const activeAdvanceSecondary = getSecondaryConversions(activeAdvanceInr, currency)
+  const activeAdvanceBrief = formatAdvanceBriefLabel(activeAdvanceInr)
+  const isCustomAdvance = fields.projectType === 'Custom Commercial Production'
 
   const handleCopyBrief = async () => {
     try {
@@ -187,10 +204,11 @@ export function EnquirySection({
             whatsapp: fields.whatsapp.trim(),
             projectType: fields.projectType,
             budget: fields.budget,
+            kickoffAdvance: activeAdvanceBrief,
             description: fields.description.trim(),
             source: PORTFOLIO_URL,
             _gotcha: honeypot,
-            _subject: `S-WAYS Project Enquiry: ${fields.projectType} (${fields.name.trim()})`,
+            _subject: `S-WAYS Project Enquiry: ${fields.projectType} (${fields.name.trim()}) [Advance: ${formatCurrency(activeAdvanceInr, 'INR')}]`,
           }),
         })
         if (!res.ok) {
@@ -202,7 +220,7 @@ export function EnquirySection({
         }
         setSubmitState('sent')
         setStatusMessage(
-          'Your project enquiry has been delivered to S-WAYS AI Solutions. We will review your brief and respond shortly.',
+          `Your project enquiry has been delivered to S-WAYS AI Solutions. We will send your private ${activeAdvanceDisplay} kickoff advance payment link shortly so production can begin right away.`,
         )
         setFields((prev) => ({
           ...prev,
@@ -265,7 +283,7 @@ export function EnquirySection({
         : 'Brief Builder Mode (connect Formspree, email or WhatsApp in social.ts / #/admin for live delivery)'
 
   const submitButtonLabel = formEndpoint
-    ? 'Send Project Enquiry'
+    ? `Submit Brief & Get ${activeAdvanceDisplay} Advance Link`
     : email
       ? 'Open Prefilled Email Brief'
       : whatsappDigits
@@ -515,6 +533,29 @@ export function EnquirySection({
                     ))}
                   </select>
                 </div>
+              </div>
+
+              <div
+                data-contact-advance={fields.projectType}
+                className="border border-skyBlue/35 bg-skyBlue/10 px-4 py-3.5"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wideish text-skyBlue">
+                    <Zap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    Minimal Kickoff Advance · Required Before Work Starts
+                  </p>
+                  <p className="font-display text-lg font-semibold tracking-tight tabular-nums text-snow">
+                    {isCustomAdvance ? `From ${activeAdvanceDisplay}` : activeAdvanceDisplay}
+                  </p>
+                </div>
+                <p className="mt-1 font-mono text-[10px] leading-relaxed tabular-nums text-snow/65">
+                  {currency === 'INR' ? '≈ ' : ''}
+                  {activeAdvanceSecondary.map((item) => item.formatted).join(' · ')}
+                  {isCustomAdvance ? ' · Starting minimum for custom scope' : ''}
+                </p>
+                <p className="mt-1.5 text-xs leading-relaxed text-snow/80">
+                  100% adjusted into your final invoice. Submit your brief below and we will send your private payment link immediately to lock your slot and start production.
+                </p>
               </div>
 
               <div>
