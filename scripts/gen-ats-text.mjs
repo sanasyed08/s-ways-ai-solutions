@@ -44,7 +44,7 @@ const TSOUT = path.join(CACHE, 'ts')
 fs.rmSync(TSOUT, { recursive: true, force: true })
 fs.mkdirSync(TSOUT, { recursive: true })
 const tscBin = path.join(ROOT, 'node_modules', 'typescript', 'bin', 'tsc')
-const dataFiles = ['projects.ts', 'showcase.ts', 'brands.ts', 'workflows.ts', 'text.ts', 'social.ts', 'character.ts'].map((f) =>
+const dataFiles = ['projects.ts', 'showcase.ts', 'brands.ts', 'workflows.ts', 'text.ts', 'social.ts', 'character.ts', 'studio.ts'].map((f) =>
   path.join('src', 'data', f)
 )
 const tsc = spawnSync(
@@ -73,8 +73,8 @@ if (tsc.status !== 0) {
   process.exit(1)
 }
 const mod = (n) => import(pathToFileURL(path.join(TSOUT, n)).href)
-const [P, SH, BR, WF, TX, SOC, CH] = await Promise.all(
-  ['projects.js', 'showcase.js', 'brands.js', 'workflows.js', 'text.js', 'social.js', 'character.js'].map(mod)
+const [P, SH, BR, WF, TX, SOC, CH, ST] = await Promise.all(
+  ['projects.js', 'showcase.js', 'brands.js', 'workflows.js', 'text.js', 'social.js', 'character.js', 'studio.js'].map(mod)
 )
 const D = {
   projectsByDate: P.projectsByDate,
@@ -82,6 +82,7 @@ const D = {
   BRANDS: BR.BRANDS,
   WORKFLOWS: WF.WORKFLOWS,
   CHARACTER: CH.CHARACTER,
+  PRICING_TIERS: ST.PRICING_TIERS || [],
   DEF: TX.DEF,
   DEF_LIST: TX.DEF_LIST,
   EMAIL: SOC.EMAIL,
@@ -286,6 +287,16 @@ if (D.BRANDS.length) {
   for (const b of D.BRANDS) {
     const has = (b.images?.length || 0) + (b.animatics?.length || 0) + (b.films?.length || 0) > 0 || (b.projects?.length || 0) > 0
     p(`<li>${esc(b.name)}${has && b.note ? ', ' + esc(b.note) : ''}</li>`)
+  }
+  p('</ul>')
+}
+
+// pricing tiers
+if (D.PRICING_TIERS.length) {
+  p('<h2>Pricing &amp; Packages</h2><ul>')
+  for (const tier of D.PRICING_TIERS) {
+    const feats = Array.isArray(tier.features) ? tier.features.join('; ') : ''
+    p(`<li><strong>${esc(tier.name)} (${esc(tier.price)})</strong>: ${esc(tier.summary)}${feats ? ' Includes: ' + esc(feats) + '.' : ''}</li>`)
   }
   p('</ul>')
 }

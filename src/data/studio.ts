@@ -23,8 +23,10 @@ export interface PricingTier {
   id: string
   name: string
   price: string
+  eyebrow?: string
   badge?: string
   summary: string
+  highlights?: string[]
   features: string[]
   projectType: string
   budgetValue: string
@@ -41,6 +43,7 @@ export interface ShowreelChapter {
 export const HERO_SERVICES = [
   'AI Product Photography',
   'AI Commercial Films',
+  'AI Micro Dramas',
   'Brand Campaigns',
   'E-commerce Visuals',
 ] as const
@@ -80,16 +83,16 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'ai-video-advertisements',
     num: '02',
-    title: 'AI Video Advertisements',
+    title: 'AI Video Ads & Micro Dramas',
     description:
-      'Short-form promotional films, cinematic product videos and AI-powered advertising concepts designed for digital platforms.',
+      'Short-form 15s and 30s promotional commercials, cinematic product films and 2-minute AI micro dramas built with consistent characters and pacing.',
     deliverables: [
-      '15-30 second advertisements',
-      'Product reveal videos',
-      'Social media promotional films',
-      'AI-generated commercial scenes',
+      '15s & 30s AI commercial ads',
+      '2-minute AI micro dramas',
+      'Product reveal & social films',
+      'AI-generated narrative scenes',
     ],
-    projectType: 'AI Video Advertisement',
+    projectType: 'AI Video Advertisement (15s)',
     suggestedBudget: 'Starting around ₹5,000',
   },
   {
@@ -157,46 +160,87 @@ export const PRICING_TIERS: PricingTier[] = [
     id: 'product-photography',
     name: 'AI Product Photography',
     price: '₹2,500',
-    badge: 'Introductory',
+    eyebrow: 'Introductory Offer',
+    badge: '5 Stills',
     summary: 'Ideal for D2C launches, product listings and refresh shoots.',
     features: [
       '5 AI product images',
       'Lifestyle or studio compositions',
       'High-resolution delivery',
-      'One revision round',
+      '1 revision round',
     ],
     projectType: 'AI Product Photography',
     budgetValue: 'Starting around ₹2,500',
   },
   {
     id: 'video-advertisement',
-    name: 'AI Video Advertisement',
+    name: 'AI Video Ad (15s)',
     price: '₹5,000',
-    badge: 'Introductory',
-    summary: 'Built for paid social campaigns, reels and product reveals.',
+    eyebrow: 'Introductory Offer',
+    badge: '15s Video',
+    summary: 'Built for paid social campaigns, reels and fast product reveals.',
     features: [
       '15-second AI promotional video',
-      'AI-generated scenes',
+      'AI-generated commercial scenes',
       'Basic editing and sound',
-      'One revision round',
+      '1 revision round',
     ],
-    projectType: 'AI Video Advertisement',
+    projectType: 'AI Video Advertisement (15s)',
     budgetValue: 'Starting around ₹5,000',
+  },
+  {
+    id: 'video-advertisement-30s',
+    name: 'AI Video Ad (30s)',
+    price: '₹10,000',
+    eyebrow: 'Commercial Offer',
+    badge: '30s Video',
+    summary: 'Full 30-second commercial film for hero ads, launches and brand storytelling.',
+    features: [
+      '30-second AI commercial video',
+      'Multi-scene story and visual continuity',
+      'Commercial editing, pacing and sound',
+      '1 revision round',
+    ],
+    projectType: 'AI Video Advertisement (30s)',
+    budgetValue: 'Starting around ₹10,000',
   },
   {
     id: 'brand-creative-bundle',
     name: 'Brand Creative Bundle',
     price: '₹12,000',
+    eyebrow: 'Campaign Offer',
     badge: 'Complete Launch Pack',
-    summary: 'A unified film and still asset suite for brand campaigns.',
+    summary: 'A unified film and still asset suite built for multi-channel brand launches.',
+    highlights: ['15-20s Film', '4 Product Stills', '3 Social Creatives'],
     features: [
       'One 15-20 second promotional video',
       'Four product images',
       'Three social media creatives',
-      'One revision round',
+      '1 revision round',
     ],
     projectType: 'Brand Creative Bundle',
     budgetValue: 'Starting around ₹12,000',
+    featured: true,
+  },
+  {
+    id: 'ai-micro-drama',
+    name: 'AI Micro Drama (2 Mins)',
+    price: '₹15,000',
+    eyebrow: 'Narrative Production',
+    badge: '2 Mins · Micro Drama',
+    summary:
+      'Complete 2-minute AI drama film with character continuity and structured review rounds.',
+    highlights: ['2-Min Video', '2 Revisions', '5 Feedback Rounds'],
+    features: [
+      '2-minute AI micro drama video',
+      'Consistent character and scene direction',
+      'Cinematic editing, pacing and sound design',
+      'Vertical (9:16) or widescreen delivery',
+      '2 revision rounds included',
+      '5 structured feedback rounds',
+    ],
+    projectType: 'AI Micro Drama (2 Mins)',
+    budgetValue: 'Starting around ₹15,000',
     featured: true,
   },
 ]
@@ -230,8 +274,10 @@ export const TECH_GROUPS = [
 
 export const PROJECT_TYPES = [
   'AI Product Photography',
-  'AI Video Advertisement',
+  'AI Video Advertisement (15s)',
+  'AI Video Advertisement (30s)',
   'Brand Creative Bundle',
+  'AI Micro Drama (2 Mins)',
   'Brand Campaign Creatives',
   'E-commerce Visual System',
   'Custom Commercial Production',
@@ -240,7 +286,9 @@ export const PROJECT_TYPES = [
 export const BUDGET_OPTIONS = [
   'Starting around ₹2,500',
   'Starting around ₹5,000',
+  'Starting around ₹10,000',
   'Starting around ₹12,000',
+  'Starting around ₹15,000',
   '₹25,000 - ₹50,000',
   '₹50,000+ / Agency Retainer',
   'To be discussed',
